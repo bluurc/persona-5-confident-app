@@ -47,6 +47,31 @@ nav button.on{color:var(--k);background:var(--w);clip-path:polygon(12px 0,100% 0
 .log small{color:var(--m);display:block}
 .btn[disabled]{opacity:.35;cursor:not-allowed}
 .chip b{color:var(--r)}.chip.on b{color:var(--w)}
+.who{display:flex;gap:12px;align-items:center;min-width:0}
+.hero{display:flex;justify-content:center;margin:6px 0 20px;filter:drop-shadow(7px 7px 0 var(--r))}
+#logo{margin-left:auto;width:42px;height:42px;flex:none;transform:rotate(6deg)}#logo svg{width:100%;height:100%;display:block}
+.enter>*{animation:inn .38s cubic-bezier(.2,.8,.2,1) both}.enter>*:nth-child(n+2){animation-delay:.05s}.enter>*:nth-child(n+4){animation-delay:.1s}.enter>*:nth-child(n+7){animation-delay:.15s}
+#ttl.enter{animation:ttl .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes inn{from{opacity:0;transform:translateX(30px) skewX(-6deg)}}
+@keyframes ttl{from{opacity:0;transform:translateX(-40px)}}
+@keyframes fill{from{width:0}}
+.bar i{animation:fill .8s ease-out}
+.cnt{display:flex;gap:2px;margin-top:5px}.cnt span{width:13px;height:13px;color:#383838;display:block}.cnt span svg{width:100%;height:100%;display:block}.cnt.big{gap:4px;margin-top:8px}.cnt.big span{width:22px;height:22px}.cnt span.on{color:var(--r)}.cnt span.pop{animation:pop2 .7s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes pop2{0%{transform:scale(0) rotate(-90deg)}100%{transform:scale(1)}}
+#lvl{overflow:hidden}#lvl:before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(0,0,0,.2) 0 9deg,transparent 9deg 18deg);animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cfd{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cf{position:absolute;top:-50px;color:#fff;animation:fall linear infinite}.cf svg{width:100%;display:block}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.up{display:block;font:400 22px Anton,sans-serif;letter-spacing:3px;background:#000;padding:5px 14px 3px;margin:0 auto 16px;width:max-content}
+.tarot{aspect-ratio:2/3;background:radial-gradient(circle at 50% 45%,#3a0008 0,#000 70%);border:3px solid var(--w);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 6px;position:relative;flex:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.tarot:before{content:"";position:absolute;inset:5px;border:1px solid var(--r);pointer-events:none}
+.tarot.big{width:210px;padding:14px 12px;transform:rotate(-2deg)}
+.tarot.mini{width:56px;padding:4px 3px;border-width:2px}
+.tarot .emb{width:84%;flex:none}
+.tn{font:400 20px/1 Anton,sans-serif;letter-spacing:2px}.big .tn{font-size:30px}.mini .tn{font-size:12px;letter-spacing:1px}
+.tname{font:400 22px/1.05 Anton,sans-serif;text-transform:uppercase;text-align:center}
+.tlv{background:var(--r);font:400 16px Anton,sans-serif;padding:3px 14px 1px;letter-spacing:1px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center;z-index:20}
 #ov.show{display:flex}
 #sheet{width:100%;max-width:520px;max-height:92%;overflow-y:auto;background:var(--s);border-top:6px solid var(--r);padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
@@ -65,7 +90,7 @@ textarea{min-height:84px;resize:vertical}
 .chip.on{background:var(--r);border-color:var(--r)}
 #lvl{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(228,0,43,.96);text-align:center;cursor:pointer}
 #lvl.show{display:flex}
-#lvl div{font:400 64px/.95 Anton,sans-serif;text-transform:uppercase;transform:rotate(-6deg);animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+#lvlt{position:relative;z-index:1;font:400 64px/.95 Anton,sans-serif;text-transform:uppercase;transform:rotate(-6deg);animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
 #lvl span{display:block;font:700 24px "Barlow Condensed",sans-serif;margin-top:14px;transform:rotate(-6deg)}
 @keyframes pop{from{transform:rotate(-6deg) scale(.3);opacity:0}}
 #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--w);color:var(--k);font:400 18px Anton,sans-serif;text-transform:uppercase;padding:10px 18px 8px;z-index:25;display:none}
@@ -74,12 +99,12 @@ textarea{min-height:84px;resize:vertical}
 </head>
 <body>
 <div id="app">
-<header><button class="back" id="back" hidden aria-label="Volver">‹</button><h1 id="ttl">Amigos</h1></header>
+<header><button class="back" id="back" hidden aria-label="Volver">‹</button><h1 id="ttl">Amigos</h1><span id="logo"></span></header>
 <main id="main"></main>
 <nav id="nav"></nav>
 </div>
 <div id="ov"><div id="sheet" role="dialog" aria-modal="true"></div></div>
-<div id="lvl"><div id="lvlt"></div></div>
+<div id="lvl"><div id="cfd"></div><div id="lvlt"></div></div>
 <div id="toast"></div>
 <script>
 var KEY="pacto-rojo-v1";
@@ -96,8 +121,17 @@ function umbral(n){return 40+n*20}
 function pts(){return S.puntos||0}
 function cost(r){return r.costo||20}
 function xpM(n,i){return 10+5*n+5*i}
+var popA=null,LOGO='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#e4002b"/><path d="M0 74L100 48V100H0z" fill="#8f0019"/><circle cx="50" cy="52" r="34" fill="#f6f6f6" stroke="#000" stroke-width="5"/><rect x="21" y="39" width="26" height="17" rx="7" fill="#000"/><rect x="53" y="39" width="26" height="17" rx="7" fill="#000"/><path d="M47 45h6" stroke="#000" stroke-width="4"/><path d="M27 44h8M59 44h8" stroke="#f6f6f6" stroke-width="2.5" stroke-linecap="round"/><path d="M30 63q20 22 40 0z" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M36 65h28" stroke="#f6f6f6" stroke-width="3"/></svg>';
+function icono(r){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="'+(r?"M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z":"M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.6l1.4-7.1-5.3-5 7.2-.9z")+'"/></svg>'}
+function contador(a,big){var h='<div class="cnt'+(big?" big":"")+'" role="img" aria-label="Nivel '+a.nivel+' de 10">',k,r=a.tipo==="romantico";for(k=1;k<=10;k++)h+='<span class="'+(k<=a.nivel?"on":"")+(popA&&popA.id===a.id&&k>popA.from&&k<=a.nivel?" pop":"")+'">'+icono(r)+'</span>';return h+'</div>'}
+function subeNivel(am,ups){var r=am.tipo==="romantico",h="",k;for(k=0;k<24;k++)h+='<i class="cf" style="left:'+(Math.random()*100|0)+'%;width:'+(16+(Math.random()*22|0))+'px;animation-delay:'+(Math.random()*.9).toFixed(2)+'s;animation-duration:'+(1.6+Math.random()*1.5).toFixed(2)+'s">'+icono(r)+'</i>';$("cfd").innerHTML=h;$("lvlt").innerHTML='<small class="up">¡SUBISTE DE NIVEL!</small>'+esc(am.nombre)+'<br>Nivel '+am.nivel+'<span>¡+'+(10*ups)+' puntos para canjear!</span>';$("lvl").classList.add("show")}
+function cierraLvl(){$("lvl").classList.remove("show");if(popA){render();var p=popA;setTimeout(function(){if(popA===p)popA=null},1500)}}
+var ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+function emblema(i){var n=3+i%6,p=[],k,r,t;for(k=0;k<n*2;k++){r=k%2?16:42;t=Math.PI*k/n-Math.PI/2;p.push((50+r*Math.cos(t)).toFixed(1)+","+(50+r*Math.sin(t)).toFixed(1))}
+ return '<svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#e4002b" stroke-width="2"/><circle cx="50" cy="50" r="'+(30+i%4*3)+'" fill="none" stroke="#f6f6f6" stroke-width="1" stroke-dasharray="'+(2+i%3*2)+' 3"/><polygon points="'+p.join(" ")+'" fill="'+(i%2?"#e4002b":"none")+'" stroke="#f6f6f6" stroke-width="2.5" stroke-linejoin="round" transform="rotate('+(i*23%360)+' 50 50)"/><circle cx="50" cy="50" r="7" fill="#f6f6f6"/></svg>'}
+function carta(a,big){var i=Math.max(0,ARC.indexOf(a.arcano));return '<div class="tarot '+(big?"big":"mini")+'"><div class="tn">'+ROM[i]+'</div>'+emblema(i)+(big?'<div class="tname">'+esc(a.arcano)+'</div><div class="tlv">NIVEL '+a.nivel+(a.tipo==="romantico"?" ♥":"")+'</div>':'<div class="tn">'+a.nivel+'</div>')+'</div>'}
 function lockXp(x){var o=$("mx");if(x!=null)o.textContent=x;[].forEach.call(document.querySelectorAll('[data-id="mx"]'),function(b){b.disabled=x!=null});$("xl").textContent=x!=null?"XP fija de esta misión":"XP de misión propia"}
-function sembrar(){if(S.base)return;S.base=1;[["Cheat meal","Come ese antojo sin culpa: tu comida favorita.",30],["Tarde libre","Una tarde sin obligaciones, solo para ti.",40],["Salida especial","Una salida a un lugar que tengas ganas de conocer.",60],["Regalo para ti","Un regalo de tu elección para celebrar tu progreso.",100]].forEach(function(x){S.recompensas.push({id:uid(),amigoId:"",titulo:x[0],desc:x[1],costo:x[2],estado:"pendiente",t:Date.now()})});save()}
+function sembrar(){var v=S.base||0;if(v>=2)return;S.base=2;(v<1?[["Cheat meal","Come ese antojo sin culpa: tu comida favorita.",30],["Tarde libre","Una tarde sin obligaciones, solo para ti.",40],["Salida especial","Una salida a un lugar que tengas ganas de conocer.",60],["Regalo para ti","Un regalo de tu elección para celebrar tu progreso.",100]]:[]).concat([["Dormir hasta tarde","Una mañana entera sin alarma.",15],["Postre favorito","Un postre grande, solo porque sí.",20],["Pedir comida a domicilio","Elige lo que quieras y pídelo sin culpa.",25],["Noche de películas","Maratón de pelis con snacks y sin interrupciones.",35],["Sesión de videojuegos","Una tarde entera jugando sin culpa.",40],["Spa en casa","Mascarilla, baño largo y música tranquila.",50],["Capricho","Algo pequeño que tengas ganas desde hace tiempo.",70],["Excursión de un día","Un viaje corto a un lugar nuevo.",90],["Escapada de fin de semana","Un viaje para desconectar y recargar energía.",150]]).forEach(function(x){S.recompensas.push({id:uid(),amigoId:"",titulo:x[0],desc:x[1],costo:x[2],estado:"pendiente",t:Date.now()})});save()}
 function misiones(a){var L=a.tipo==="romantico"?MR:MA;return L[Math.min(a.nivel,10)-1]}
 function fecha(t){return new Date(t).toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric"})}
 function amigo(id){return S.amigos.filter(function(a){return a.id===id})[0]}
@@ -107,18 +141,18 @@ function empty(t,d,b,a){return '<div class="empty"><b>'+t+'</b>'+d+(b?'<br><butt
 function reward(r,showFor,tienda){var a=amigo(r.amigoId),ok=r.estado==="canjeada";return '<div class="card'+(ok?" done":"")+'" style="cursor:default"><div class="name" style="font-size:22px">'+esc(r.titulo)+'</div>'+(r.desc?'<div style="margin-top:4px">'+esc(r.desc)+'</div>':'')+'<div class="row" style="margin-top:8px"><span>'+(showFor?'<span class="tag">Para</span>'+esc(a?a.nombre:"Ti"):"")+(ok?' <span class="xp">Canjeada '+fecha(r.fechaCanje)+'</span>':"")+' <span class="tag">'+cost(r)+' pts</span></span>'+(ok?'':'<span>'+(tienda?'<button class="btn sm" data-a="canje" data-id="'+r.id+'"'+(pts()<cost(r)?' disabled':'')+'>Canjear</button>':'')+' <button class="btn sm ghost" data-a="delr" data-id="'+r.id+'" aria-label="Eliminar recompensa">✕</button></span>')+'</div></div>'}
 function render(){
  var m=$("main"),h="";
- $("back").hidden=!det;
+ $("back").hidden=!det;var vk=det?"d"+det:tab;if(vk!==render.k){render.k=vk;[m,$("ttl")].forEach(function(e){e.classList.remove("enter");void e.offsetWidth;e.classList.add("enter")})}
  $("ttl").textContent=det?"Vínculo":{amigos:"Amigos",recs:"Recompensas",reg:"Registro"}[tab];
  $("nav").innerHTML=["amigos|Amigos","recs|Recompensas","reg|Registro"].map(function(x){x=x.split("|");return '<button data-a="tab" data-id="'+x[0]+'" class="'+(!det&&tab===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("");
  if(det){var a=amigo(det);if(!a){det=null;return render()}
   var rs=S.recompensas.filter(function(r){return r.amigoId===a.id});
-  h='<div class="card" style="cursor:default"><div class="row"><div><div class="arc">'+(a.tipo==="romantico"?"♥ Romántico · ":"")+esc(a.arcano)+'</div><div class="name" style="font-size:34px">'+esc(a.nombre)+'</div></div><div class="lv"><small>NIVEL</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'+
+  h='<div class="hero">'+carta(a,1)+'</div><div class="card" style="cursor:default"><div class="row"><div><div class="arc">'+(a.tipo==="romantico"?"♥ Romántico · ":"")+esc(a.arcano)+'</div><div class="name" style="font-size:34px">'+esc(a.nombre)+'</div>'+contador(a,1)+'</div><div class="lv"><small>NIVEL</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'+
   '<div class="acts"><button class="btn" data-a="mision">Empezar misión</button><button class="btn alt" data-a="nrec" data-id="'+a.id+'">+ Recompensa</button></div>'+
   '<div class="sec">Recompensas</div>'+(rs.length?rs.map(function(r){return reward(r,false)}).join(""):'<div class="xp">Aún no hay recompensas para '+esc(a.nombre)+'.</div>')+
   '<div class="sec">Misiones completadas</div>'+((a.misiones||[]).length?a.misiones.slice().reverse().map(function(x){return '<div class="log">'+esc(x.texto)+'<small>+'+x.xp+' XP · '+fecha(x.t)+'</small></div>'}).join(""):'<div class="xp">Todavía no has completado misiones con este confidente.</div>')+
   '<div style="margin-top:24px"><button class="btn ghost sm" data-a="dela">Eliminar vínculo</button></div>';
  }else if(tab==="amigos"){
-  h=S.amigos.length?S.amigos.map(function(a){return '<div class="card" data-a="open" data-id="'+a.id+'"><div class="row"><div><div class="arc">'+(a.tipo==="romantico"?"♥ ":"")+esc(a.arcano)+'</div><div class="name">'+esc(a.nombre)+'</div></div><div class="lv"><small>NIVEL</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'}).join("")+'<button class="btn fab" data-a="nuevo">+ Vínculo</button>':empty("Sin confidentes","Registra a tu primer amigo para empezar a forjar vínculos.","Crear vínculo","nuevo");
+  h=S.amigos.length?S.amigos.map(function(a){return '<div class="card" data-a="open" data-id="'+a.id+'"><div class="row"><div class="who">'+carta(a,0)+'<div><div class="arc">'+(a.tipo==="romantico"?"♥ ":"")+esc(a.arcano)+'</div><div class="name">'+esc(a.nombre)+'</div>'+contador(a)+'</div></div><div class="lv"><small>NIVEL</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'}).join("")+'<button class="btn fab" data-a="nuevo">+ Vínculo</button>':empty("Sin confidentes","Registra a tu primer amigo para empezar a forjar vínculos.","Crear vínculo","nuevo");
  }else if(tab==="recs"){
   var p=S.recompensas.filter(function(r){return r.estado==="pendiente"}),c=S.recompensas.filter(function(r){return r.estado==="canjeada"}),l=rf==="pend"?p:c;
   h='<div class="card" style="cursor:default"><div class="row"><div><div class="arc">Tus puntos</div><div class="name">Canje de recompensas</div></div><div class="lv"><small>PUNTOS</small>'+pts()+'</div></div><div class="xp">Ganas 10 puntos cada vez que un confidente sube de nivel.</div></div>'+'<div class="seg"><button class="btn sm '+(rf==="pend"?"":"ghost")+'" data-a="rf" data-id="pend">Pendientes ('+p.length+')</button><button class="btn sm '+(rf==="ok"?"":"ghost")+'" data-a="rf" data-id="ok">Canjeadas ('+c.length+')</button></div>'+
@@ -169,18 +203,18 @@ document.addEventListener("click",function(e){
  else if(a==="guardaR"){var ti=$("rt").value.trim();if(!ti){$("er").textContent="Añade un título para la recompensa.";return}
   S.recompensas.push({id:uid(),amigoId:$("rp").value,costo:+$("rc").textContent,titulo:ti,desc:$("rd").value.trim(),estado:"pendiente",t:Date.now()});save();close_();rf="pend";render();toast("Recompensa añadida")}
  else if(a==="completa"){var tx=$("mt").value.trim()||sel.m;if(!tx){$("er").textContent="Elige una misión o escribe una propia.";return}
-  var am=amigo(det),xp=(sel.i!=null&&!$("mt").value.trim())?xpM(am.nivel,sel.i):+$("mx").textContent,ups=subir(am,xp,tx);close_();render();
-  if(ups){$("lvlt").innerHTML=esc(am.nombre)+'<br>Nivel '+am.nivel+'<span>¡+'+(10*ups)+' puntos para canjear!</span>';$("lvl").classList.add("show")}else toast("+"+xp+" XP")}
+  var am=amigo(det),xp=(sel.i!=null&&!$("mt").value.trim())?xpM(am.nivel,sel.i):+$("mx").textContent,lv0=am.nivel,ups=subir(am,xp,tx);popA=ups?{id:am.id,from:lv0}:null;close_();render();
+  if(ups){subeNivel(am,ups)}else toast("+"+xp+" XP")}
  else if(a==="canje"){var r=S.recompensas.filter(function(x){return x.id===id})[0],f=amigo(r.amigoId);if(pts()<cost(r)){toast("Te faltan "+(cost(r)-pts())+" puntos");return}
   confirm_("¿Canjear?","Vas a canjear «"+esc(r.titulo)+"»"+(f?" para "+esc(f.nombre):"")+". Costo: "+cost(r)+" puntos.","Canjear",function(){r.estado="canjeada";r.fechaCanje=Date.now();S.puntos=pts()-cost(r);S.registro.push({tipo:"canje",texto:"Canjeada: "+r.titulo+(f?" ("+f.nombre+")":""),t:Date.now()});save();render();toast("¡Canjeada!")})}
  else if(a==="delr"){confirm_("¿Eliminar recompensa?","Esta acción no se puede deshacer.","Eliminar",function(){S.recompensas=S.recompensas.filter(function(x){return x.id!==id});save();render()})}
  else if(a==="dela"){var d=amigo(det);confirm_("¿Eliminar vínculo?","Se borrarán "+esc(d.nombre)+", sus misiones y sus recompensas. No se puede deshacer.","Eliminar",function(){S.amigos=S.amigos.filter(function(x){return x.id!==d.id});S.recompensas=S.recompensas.filter(function(x){return x.amigoId!==d.id});save();det=null;render();toast("Vínculo eliminado")})}
 });
-sembrar();
+sembrar();$("logo").innerHTML=LOGO;try{var fl=document.createElement("link");fl.rel="icon";fl.href="data:image/svg+xml,"+encodeURIComponent(LOGO);document.head.appendChild(fl)}catch(e){}
 document.addEventListener("input",function(e){if(e.target.id==="mt"&&e.target.value&&sel.i!=null){sel.i=null;sel.m="";lockXp(null);[].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.remove("on")})}});
 $("back").onclick=function(){det=null;render()};
-$("lvl").onclick=function(){this.classList.remove("show")};
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){close_();$("lvl").classList.remove("show")}});
+$("lvl").onclick=cierraLvl;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){close_();cierraLvl()}});
 render();
 </script>
 </body>
