@@ -16,8 +16,8 @@ jobs:
           java-version: 17
       - run: npm install
       - run: npx cap add android
-      - run: npx @capacitor/assets generate --android --iconBackgroundColor '#e4002b' --iconBackgroundColorDark '#e4002b'
-        continue-on-error: true
+      - name: Poner ícono
+        run: cp -r assets/res/. android/app/src/main/res/
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
