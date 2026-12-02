@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pacto Rojo · Confidentes</title>
+<title>Red Confidant</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--k:#000;--s:#111;--s2:#1c1c1c;--r:#e4002b;--r2:#8f0019;--w:#f6f6f6;--m:#9a9a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -13,25 +13,30 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--k);color:var(--w);font:500 17px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;overflow:hidden}
 #app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative;background:repeating-linear-gradient(115deg,#000 0 22px,#070707 22px 44px)}
 header{padding:14px 18px 10px;display:flex;align-items:center;gap:10px;flex:none}
-header h1{font:400 34px/1 Anton,Impact,sans-serif;letter-spacing:.5px;margin:0;flex:1;text-transform:uppercase;background:var(--r);padding:6px 16px 4px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);max-width:max-content}
+header h1{font:400 32px/1 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;background:var(--r);padding:6px 16px 4px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);max-width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 header .back{background:none;border:0;color:var(--w);font:400 26px Anton,sans-serif;padding:4px 8px;cursor:pointer}
+#lang{margin-left:auto;background:var(--w);color:var(--k);border:0;font:400 16px Anton,sans-serif;padding:9px 14px 7px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);cursor:pointer;min-height:38px}
+#logo{width:42px;height:42px;flex:none;transform:rotate(6deg)}#logo svg{width:100%;height:100%;display:block}
+#brand{padding:10px 18px 0;font:400 13px Anton,sans-serif;letter-spacing:5px;color:var(--r);flex:none}header{padding-top:6px}
 main{flex:1;overflow-y:auto;padding:6px 16px 96px}
 .card{background:var(--s);border-left:6px solid var(--r);padding:12px 14px;margin-bottom:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);cursor:pointer;position:relative}
 .card.done{border-left-color:#555;opacity:.75}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.name{font:400 26px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.who{display:flex;gap:12px;align-items:center;min-width:0}
+.name{font:400 26px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 .arc{color:var(--r);font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase}
 .lv{font:400 40px/1 Anton,sans-serif;color:var(--w);text-align:right}
 .lv small{display:block;font:700 13px "Barlow Condensed",sans-serif;color:var(--m);letter-spacing:1px}
 .bar{height:10px;background:#2a2a2a;margin-top:8px;transform:skewX(-20deg);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--r);transition:width .6s}
+.bar i{display:block;height:100%;background:var(--r);animation:fill .8s ease-out}
 .xp{font-size:14px;color:var(--m);margin-top:4px}
 .btn{font:400 20px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;background:var(--r);color:var(--w);border:0;padding:12px 18px 10px;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);min-height:46px}
 .btn.alt{background:var(--w);color:var(--k)}
 .btn.ghost{background:var(--s2);color:var(--w)}
 .btn.sm{font-size:16px;min-height:38px;padding:9px 14px 7px}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
 .btn:active{transform:translateY(2px)}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,nav button:focus-visible,.chip:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,nav button:focus-visible,.chip:focus-visible,#lang:focus-visible{outline:3px solid var(--w);outline-offset:2px}
 .fab{position:fixed;right:max(18px,calc(50% - 242px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;font-size:22px;padding:14px 22px 12px;box-shadow:0 0 0 3px #000}
 nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:#000;border-top:3px solid var(--r);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
 nav button{flex:1;background:none;border:0;color:var(--m);font:400 16px Anton,sans-serif;text-transform:uppercase;padding:16px 0 12px;cursor:pointer}
@@ -39,39 +44,11 @@ nav button.on{color:var(--k);background:var(--w);clip-path:polygon(12px 0,100% 0
 .empty{text-align:center;padding:40px 18px;color:var(--m)}
 .empty b{display:block;font:400 28px Anton,sans-serif;color:var(--w);text-transform:uppercase;margin-bottom:6px}
 .empty .btn{margin-top:16px}
-.seg{display:flex;gap:8px;margin-bottom:14px}
-.seg button{flex:1}
-.sec{font:400 20px Anton,sans-serif;text-transform:uppercase;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--r);padding-bottom:4px}
+.seg{display:flex;gap:8px;margin-bottom:14px}.seg button{flex:1}
+.sec{font:400 20px Anton,sans-serif;text-transform:uppercase;margin:18px 0 8px;border-bottom:2px solid var(--r);padding-bottom:4px}
 .tag{display:inline-block;background:var(--r);color:var(--w);font:700 13px "Barlow Condensed",sans-serif;padding:1px 8px;letter-spacing:1px;text-transform:uppercase;margin-right:6px}
 .log{border-left:3px solid var(--r);padding:6px 12px;margin-bottom:8px;background:var(--s)}
 .log small{color:var(--m);display:block}
-.btn[disabled]{opacity:.35;cursor:not-allowed}
-.chip b{color:var(--r)}.chip.on b{color:var(--w)}
-.who{display:flex;gap:12px;align-items:center;min-width:0}
-.hero{display:flex;justify-content:center;margin:6px 0 20px;filter:drop-shadow(7px 7px 0 var(--r))}
-#logo{margin-left:auto;width:42px;height:42px;flex:none;transform:rotate(6deg)}#logo svg{width:100%;height:100%;display:block}
-.enter>*{animation:inn .38s cubic-bezier(.2,.8,.2,1) both}.enter>*:nth-child(n+2){animation-delay:.05s}.enter>*:nth-child(n+4){animation-delay:.1s}.enter>*:nth-child(n+7){animation-delay:.15s}
-#ttl.enter{animation:ttl .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes inn{from{opacity:0;transform:translateX(30px) skewX(-6deg)}}
-@keyframes ttl{from{opacity:0;transform:translateX(-40px)}}
-@keyframes fill{from{width:0}}
-.bar i{animation:fill .8s ease-out}
-.cnt{display:flex;gap:2px;margin-top:5px}.cnt span{width:13px;height:13px;color:#383838;display:block}.cnt span svg{width:100%;height:100%;display:block}.cnt.big{gap:4px;margin-top:8px}.cnt.big span{width:22px;height:22px}.cnt span.on{color:var(--r)}.cnt span.pop{animation:pop2 .7s cubic-bezier(.2,1.8,.4,1) both}
-@keyframes pop2{0%{transform:scale(0) rotate(-90deg)}100%{transform:scale(1)}}
-#lvl{overflow:hidden}#lvl:before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(0,0,0,.2) 0 9deg,transparent 9deg 18deg);animation:spin 16s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-#cfd{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cf{position:absolute;top:-50px;color:#fff;animation:fall linear infinite}.cf svg{width:100%;display:block}
-@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
-.up{display:block;font:400 22px Anton,sans-serif;letter-spacing:3px;background:#000;padding:5px 14px 3px;margin:0 auto 16px;width:max-content}
-.tarot{aspect-ratio:2/3;background:radial-gradient(circle at 50% 45%,#3a0008 0,#000 70%);border:3px solid var(--w);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 6px;position:relative;flex:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
-.tarot:before{content:"";position:absolute;inset:5px;border:1px solid var(--r);pointer-events:none}
-.tarot.big{width:210px;padding:14px 12px;transform:rotate(-2deg)}
-.tarot.mini{width:56px;padding:4px 3px;border-width:2px}
-.tarot .emb{width:84%;flex:none}
-.tn{font:400 20px/1 Anton,sans-serif;letter-spacing:2px}.big .tn{font-size:30px}.mini .tn{font-size:12px;letter-spacing:1px}
-.tname{font:400 22px/1.05 Anton,sans-serif;text-transform:uppercase;text-align:center}
-.tlv{background:var(--r);font:400 16px Anton,sans-serif;padding:3px 14px 1px;letter-spacing:1px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center;z-index:20}
 #ov.show{display:flex}
 #sheet{width:100%;max-width:520px;max-height:92%;overflow-y:auto;background:var(--s);border-top:6px solid var(--r);padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
@@ -82,24 +59,58 @@ input,textarea,select{width:100%;background:#000;color:var(--w);border:2px solid
 textarea{min-height:84px;resize:vertical}
 .err{color:#ff5a72;font-size:15px;min-height:18px;margin-top:6px}
 .acts{display:flex;gap:10px;margin-top:16px}.acts .btn{flex:1}
-.step{display:flex;align-items:center;gap:10px}
-.step button{width:54px;font-size:26px}
+.step{display:flex;align-items:center;gap:10px}.step button{width:54px;font-size:26px}
 .step output{flex:1;text-align:center;font:400 40px Anton,sans-serif}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:#000;color:var(--w);border:2px solid #333;padding:8px 12px;font:700 16px "Barlow Condensed",sans-serif;cursor:pointer}
 .chip.on{background:var(--r);border-color:var(--r)}
-#lvl{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(228,0,43,.96);text-align:center;cursor:pointer}
+.chip b{color:var(--r)}.chip.on b{color:var(--w)}
+.hero{display:flex;justify-content:center;margin:6px 0 20px;filter:drop-shadow(7px 7px 0 var(--r))}
+.tarot{aspect-ratio:2/3;background:radial-gradient(circle at 50% 45%,#3a0008 0,#000 70%);border:3px solid var(--w);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 6px;position:relative;flex:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.tarot:before{content:"";position:absolute;inset:5px;border:1px solid var(--r);pointer-events:none}
+.tarot.big{width:210px;padding:14px 12px;transform:rotate(-2deg)}
+.tarot.mini{width:56px;padding:4px 3px;border-width:2px}
+.tarot .emb{width:84%;flex:none}
+.tn{font:400 20px/1 Anton,sans-serif;letter-spacing:2px}.big .tn{font-size:30px}.mini .tn{font-size:12px;letter-spacing:1px}
+.tname{font:400 22px/1.05 Anton,sans-serif;text-transform:uppercase;text-align:center}
+.tlv{background:var(--r);font:400 16px Anton,sans-serif;padding:3px 14px 1px;letter-spacing:1px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.enter>*{animation:inn .38s cubic-bezier(.2,.8,.2,1) both}.enter>*:nth-child(n+2){animation-delay:.05s}.enter>*:nth-child(n+4){animation-delay:.1s}.enter>*:nth-child(n+7){animation-delay:.15s}
+#ttl.enter{animation:ttl .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes inn{from{opacity:0;transform:translateX(30px) skewX(-6deg)}}
+@keyframes ttl{from{opacity:0;transform:translateX(-40px)}}
+@keyframes fill{from{width:0}}
+.cnt{--on:var(--r);--off:#383838;display:flex;gap:2px;margin-top:5px}
+.cnt span{width:13px;height:13px;color:var(--off);display:block}.cnt span svg{width:100%;height:100%;display:block}
+.cnt span.on{color:var(--on)}
+.cnt.big{gap:4px;margin-top:8px}.cnt.big span{width:22px;height:22px}
+.cnt.ov{--on:#fff;--off:rgba(0,0,0,.5);justify-content:center;gap:5px;margin:16px 0 2px}.cnt.ov span{width:26px;height:26px}
+#lvl.down .cnt.ov{--on:#e4002b;--off:#444}
+.cnt span.gain{animation:gain .7s ease-out both}.cnt span.lose{animation:lose .7s ease-in both}
+@keyframes gain{from{color:var(--off)}45%{color:#fff;transform:scale(1.9) rotate(12deg)}to{color:var(--on);transform:scale(1)}}
+@keyframes lose{from{color:var(--on)}45%{color:#fff;transform:scale(1.5) rotate(-12deg)}to{color:var(--off);transform:scale(.85)}}
+#lvl{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(228,0,43,.96);text-align:center;cursor:pointer;overflow:hidden}
 #lvl.show{display:flex}
-#lvlt{position:relative;z-index:1;font:400 64px/.95 Anton,sans-serif;text-transform:uppercase;transform:rotate(-6deg);animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
-#lvl span{display:block;font:700 24px "Barlow Condensed",sans-serif;margin-top:14px;transform:rotate(-6deg)}
+#lvl:before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(0,0,0,.2) 0 9deg,transparent 9deg 18deg);animation:spin 16s linear infinite}
+#lvl.down{background:rgba(12,0,3,.97)}#lvl.down:before{background:repeating-conic-gradient(rgba(228,0,43,.14) 0 9deg,transparent 9deg 18deg)}
+#lvlt{position:relative;z-index:1;font:400 60px/.95 Anton,sans-serif;text-transform:uppercase;transform:rotate(-6deg);animation:pop .4s cubic-bezier(.2,1.6,.4,1);padding:0 12px}
+#lvl.down #lvlt{animation:shake .6s}
+#lvlt>span{display:block;font:700 24px "Barlow Condensed",sans-serif;margin-top:14px}
+.up{display:block;font:400 22px Anton,sans-serif;letter-spacing:3px;background:#000;padding:5px 14px 3px;margin:0 auto 16px;width:max-content;max-width:100%}
+#lvl.down .up{background:var(--r)}
 @keyframes pop{from{transform:rotate(-6deg) scale(.3);opacity:0}}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--w);color:var(--k);font:400 18px Anton,sans-serif;text-transform:uppercase;padding:10px 18px 8px;z-index:25;display:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes shake{20%,60%{transform:rotate(-6deg) translateX(-14px)}40%,80%{transform:rotate(-6deg) translateX(14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cfd{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cf{position:absolute;top:-50px;color:#fff;animation:fall linear infinite}.cf svg{width:100%;display:block}
+#lvl.down .cf{color:#555}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--w);color:var(--k);font:400 18px Anton,sans-serif;text-transform:uppercase;padding:10px 18px 8px;z-index:25;display:none;max-width:90%;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
-<header><button class="back" id="back" hidden aria-label="Volver">‹</button><h1 id="ttl">Amigos</h1><span id="logo"></span></header>
+<div id="brand">RED CONFIDANT</div><header><button class="back" id="back" hidden aria-label="‹">‹</button><h1 id="ttl"></h1><button id="lang" data-a="lang" aria-label="Idioma / Language">ES</button><span id="logo"></span></header>
 <main id="main"></main>
 <nav id="nav"></nav>
 </div>
@@ -107,110 +118,210 @@ textarea{min-height:84px;resize:vertical}
 <div id="lvl"><div id="cfd"></div><div id="lvlt"></div></div>
 <div id="toast"></div>
 <script>
-var KEY="pacto-rojo-v1";
+var KEY="pacto-rojo-v1",LANGS=["es","en","pt","fr"],LN=["Español","English","Português","Français"];
+var D={
+tab_a:"Amigos|Friends|Amigos|Amis",tab_r:"Recompensas|Rewards|Recompensas|Récompenses",tab_g:"Registro|Log|Registro|Journal",
+bond:"Vínculo|Bond|Vínculo|Lien",lvl:"NIVEL|LEVEL|NÍVEL|NIVEAU",lvlw:"Nivel {0}|Level {0}|Nível {0}|Niveau {0}",lvmax:"Nivel máximo|Max level|Nível máximo|Niveau max",
+e1t:"Sin confidentes|No confidants|Sem confidentes|Aucun confident",
+e1d:"Registra a tu primer amigo para empezar a forjar vínculos.|Add your first friend to start forging bonds.|Registre seu primeiro amigo para começar a criar vínculos.|Ajoute ton premier ami pour commencer à forger des liens.",
+newb:"Crear vínculo|Create bond|Criar vínculo|Créer un lien",plusb:"+ Vínculo|+ Bond|+ Vínculo|+ Lien",
+e2t:"Nada pendiente|Nothing pending|Nada pendente|Rien en attente",e3t:"Nada canjeado|Nothing redeemed|Nada resgatado|Rien d'échangé",
+e2d:"Las recompensas aparecerán aquí.|Rewards will show up here.|As recompensas aparecerão aqui.|Les récompenses apparaîtront ici.",
+e4t:"Registro vacío|Empty log|Registro vazio|Journal vide",
+e4d:"Aquí verás los niveles alcanzados y las recompensas canjeadas.|You'll see levels reached and rewards redeemed here.|Aqui você verá os níveis alcançados e as recompensas resgatadas.|Tu verras ici les niveaux atteints et les récompenses échangées.",
+mypts:"Tus puntos|Your points|Seus pontos|Tes points",ptsn:"Canje de recompensas|Reward redemption|Resgate de recompensas|Échange de récompenses",
+ptsi:"Ganas 10 puntos cada vez que un confidente sube de nivel.|You earn 10 points each time a confidant levels up.|Você ganha 10 pontos cada vez que um confidente sobe de nível.|Tu gagnes 10 points chaque fois qu'un confident monte de niveau.",
+pts:"PUNTOS|POINTS|PONTOS|POINTS",pend:"Pendientes ({0})|Pending ({0})|Pendentes ({0})|En attente ({0})",done:"Canjeadas ({0})|Redeemed ({0})|Resgatadas ({0})|Échangées ({0})",
+plusr:"+ Recompensa|+ Reward|+ Recompensa|+ Récompense",redon:"Canjeada {0}|Redeemed {0}|Resgatada {0}|Échangée {0}",
+for:"Para|For|Para|Pour",you:"Ti|You|Você|Toi",foryou:"Para ti|For you|Para você|Pour toi",redeem:"Canjear|Redeem|Resgatar|Échanger",
+start:"Empezar misión|Start mission|Iniciar missão|Commencer la mission",rews:"Recompensas|Rewards|Recompensas|Récompenses",
+norew:"Aún no hay recompensas para {0}.|No rewards for {0} yet.|Ainda não há recompensas para {0}.|Pas encore de récompenses pour {0}.",
+misd:"Misiones completadas|Completed missions|Missões concluídas|Missions terminées",
+nomis:"Todavía no has completado misiones con este confidente.|You haven't completed missions with this confidant yet.|Você ainda não concluiu missões com este confidente.|Tu n'as pas encore terminé de mission avec ce confident.",
+delb:"Eliminar vínculo|Delete bond|Excluir vínculo|Supprimer le lien",lower:"Bajar nivel|Lower level|Baixar nível|Baisser le niveau",
+cancel:"Cancelar|Cancel|Cancelar|Annuler",save:"Guardar|Save|Salvar|Enregistrer",complete:"Completar|Complete|Concluir|Terminer",close:"Cerrar|Close|Fechar|Fermer",
+name:"Nombre|Name|Nome|Nom",nameph:"Nombre de tu amigo|Your friend's name|Nome do seu amigo|Nom de ton ami",btype:"Tipo de vínculo|Bond type|Tipo de vínculo|Type de lien",
+friend:"Amistad|Friendship|Amizade|Amitié",romo:"Romántico|Romantic|Romântico|Romantique",arcana:"Arcano|Arcana|Arcano|Arcane",ilvl:"Nivel inicial|Starting level|Nível inicial|Niveau de départ",
+errn:"Escribe un nombre para continuar.|Enter a name to continue.|Digite um nome para continuar.|Saisis un nom pour continuer.",made:"Vínculo creado|Bond created|Vínculo criado|Lien créé",
+rt:"Título|Title|Título|Titre",rtph:"Ej. Cena en su restaurante favorito|E.g. Dinner at their favorite restaurant|Ex. Jantar no restaurante favorito|Ex. Dîner dans son restaurant préféré",
+rd:"Descripción|Description|Descrição|Description",rdph:"Detalles de la recompensa|Reward details|Detalhes da recompensa|Détails de la récompense",cost:"Costo en puntos|Cost in points|Custo em pontos|Coût en points",
+errt:"Añade un título para la recompensa.|Add a title for the reward.|Adicione um título para a recompensa.|Ajoute un titre pour la récompense.",
+radd:"Recompensa añadida|Reward added|Recompensa adicionada|Récompense ajoutée",addr:"Añadir recompensa|Add reward|Adicionar recompensa|Ajouter une récompense",
+needb:"Necesitas al menos un vínculo para asignar una recompensa.|You need at least one bond to assign a reward.|Você precisa de pelo menos um vínculo para atribuir uma recompensa.|Il te faut au moins un lien pour attribuer une récompense.",
+newm:"Nueva misión|New mission|Nova missão|Nouvelle mission",sugg:"Misiones sugeridas del nivel {0}|Suggested missions for level {0}|Missões sugeridas do nível {0}|Missions suggérées du niveau {0}",
+own:"O escribe la tuya|Or write your own|Ou escreva a sua|Ou écris la tienne",ownph:"Misión personalizada|Custom mission|Missão personalizada|Mission personnalisée",
+xpo:"XP de misión propia|XP for custom mission|XP de missão própria|XP de mission perso",xpf:"XP fija de esta misión|Fixed XP for this mission|XP fixo desta missão|XP fixe de cette mission",
+errm:"Elige una misión o escribe una propia.|Pick a mission or write your own.|Escolha uma missão ou escreva a sua.|Choisis une mission ou écris la tienne.",
+rq:"¿Canjear?|Redeem?|Resgatar?|Échanger ?",rdsc:"Vas a canjear «{0}» para {1}. Costo: {2} puntos.|You are about to redeem “{0}” for {1}. Cost: {2} points.|Você vai resgatar “{0}” para {1}. Custo: {2} pontos.|Tu vas échanger « {0} » pour {1}. Coût : {2} points.",
+miss:"Te faltan {0} puntos|You need {0} more points|Faltam {0} pontos|Il te manque {0} points",rok:"¡Canjeada!|Redeemed!|Resgatada!|Échangée !",
+drq:"¿Eliminar recompensa?|Delete reward?|Excluir recompensa?|Supprimer la récompense ?",nou:"Esta acción no se puede deshacer.|This can't be undone.|Esta ação não pode ser desfeita.|Cette action est irréversible.",
+del:"Eliminar|Delete|Excluir|Supprimer",dbq:"¿Eliminar vínculo?|Delete bond?|Excluir vínculo?|Supprimer le lien ?",
+dbd:"Se borrarán {0}, sus misiones y sus recompensas. No se puede deshacer.|{0}, their missions and rewards will be deleted. This can't be undone.|{0}, suas missões e recompensas serão apagadas. Não pode ser desfeito.|{0}, ses missions et ses récompenses seront supprimés. Irréversible.",
+bdel:"Vínculo eliminado|Bond deleted|Vínculo excluído|Lien supprimé",lq:"¿Bajar de nivel?|Lower the level?|Baixar de nível?|Baisser le niveau ?",
+ld:"{0} bajará del nivel {1} al {2} y su progreso de XP volverá a cero. Los puntos ya ganados no se pierden.|{0} will drop from level {1} to {2} and XP progress will reset to zero. Points already earned are kept.|{0} vai cair do nível {1} para {2} e o progresso de XP voltará a zero. Os pontos já ganhos são mantidos.|{0} passera du niveau {1} au {2} et la progression d'XP repartira à zéro. Les points déjà gagnés sont conservés.",
+lok:"Bajar|Lower|Baixar|Baisser",rlv:"{0} alcanzó el nivel {1} (+10 puntos)|{0} reached level {1} (+10 points)|{0} alcançou o nível {1} (+10 pontos)|{0} a atteint le niveau {1} (+10 points)",
+rlw:"{0} bajó al nivel {1}|{0} dropped to level {1}|{0} caiu para o nível {1}|{0} est redescendu au niveau {1}",rrd:"Canjeada: {0}|Redeemed: {0}|Resgatada: {0}|Échangée : {0}",
+tg_nivel:"Nivel|Level|Nível|Niveau",tg_canje:"Canje|Redeem|Resgate|Échange",tg_baja:"Baja|Down|Queda|Baisse",
+up:"¡NIVEL ARRIBA!|LEVEL UP!|NÍVEL ACIMA!|NIVEAU SUPÉRIEUR !",down:"NIVEL ABAJO|LEVEL DOWN|NÍVEL ABAIXO|NIVEAU INFÉRIEUR",
+ovp:"¡+{0} puntos para canjear!|+{0} points to redeem!|+{0} pontos para resgatar!|+{0} points à échanger !",langh:"Idioma|Language|Idioma|Langue"
+};
 var ARC=["El Loco","El Mago","La Sacerdotisa","La Emperatriz","El Emperador","El Hierofante","Los Enamorados","El Carro","La Fuerza","El Ermitaño","La Rueda de la Fortuna","La Justicia","El Colgado","La Muerte","La Templanza","El Diablo","La Torre","La Estrella","La Luna","El Sol","El Juicio","El Mundo"];
+var ARCT=["The Fool,The Magician,The High Priestess,The Empress,The Emperor,The Hierophant,The Lovers,The Chariot,Strength,The Hermit,Wheel of Fortune,Justice,The Hanged Man,Death,Temperance,The Devil,The Tower,The Star,The Moon,The Sun,Judgement,The World","O Louco,O Mago,A Sacerdotisa,A Imperatriz,O Imperador,O Hierofante,Os Enamorados,O Carro,A Força,O Eremita,A Roda da Fortuna,A Justiça,O Enforcado,A Morte,A Temperança,O Diabo,A Torre,A Estrela,A Lua,O Sol,O Julgamento,O Mundo","Le Mat,Le Bateleur,La Papesse,L'Impératrice,L'Empereur,Le Pape,L'Amoureux,Le Chariot,La Force,L'Hermite,La Roue de Fortune,La Justice,Le Pendu,La Mort,La Tempérance,Le Diable,La Maison Dieu,L'Étoile,La Lune,Le Soleil,Le Jugement,Le Monde"].map(function(x){return x.split(",")});
 var MA=[["Ir al parque","Tomar un helado juntos"],["Tomar un café y charlar","Ver una película juntos"],["Cocinar algo juntos","Salir a comer"],["Ir a un recital o evento","Jugar toda la tarde"],["Hacer un viaje corto de un día","Ayudarle con un problema importante"],["Escape room o juego de misterio","Maratón de su serie favorita"],["Acampar o salir a la naturaleza","Regalo hecho a mano"],["Aprender algo nuevo juntos","Charla profunda sobre sueños y miedos"],["Organizarle una sorpresa","Escapada de fin de semana"],["Escribirle una carta de agradecimiento","Cumplir un sueño pendiente juntos"]];
 var MR=[["Salir a tomar algo","Caminar de la mano por el parque"],["Cita al cine","Cenar en un lugar tranquilo"],["Cocinar una cena juntos","Pícnic al atardecer"],["Mirar las estrellas","Escribirle un mensaje bonito"],["Cita sorpresa","Bailar juntos"],["Día de relax juntos","Mirar fotos y recuerdos"],["Escapada romántica de un día","Regalo hecho con cariño"],["Cena a la luz de las velas","Hablar sobre el futuro juntos"],["Viaje de fin de semana","Escribirle una carta de amor"],["Renovar la promesa del vínculo","Cita inolvidable de aniversario"]];
+var MX=["Go to the park|Ir ao parque|Aller au parc","Get ice cream together|Tomar um sorvete juntos|Manger une glace ensemble","Have coffee and chat|Tomar um café e conversar|Prendre un café et discuter","Watch a movie together|Assistir a um filme juntos|Regarder un film ensemble","Cook something together|Cozinhar algo juntos|Cuisiner quelque chose ensemble","Go out to eat|Sair para comer|Sortir manger","Go to a concert or event|Ir a um show ou evento|Aller à un concert ou un événement","Play all afternoon|Jogar a tarde toda|Jouer tout l'après-midi","Take a short day trip|Fazer uma viagem curta de um dia|Faire une petite excursion d'une journée","Help with an important problem|Ajudar com um problema importante|L'aider avec un problème important","Escape room or mystery game|Escape room ou jogo de mistério|Escape game ou jeu d'enquête","Binge their favorite series|Maratona da série favorita|Marathon de sa série préférée","Go camping or out in nature|Acampar ou ir à natureza|Faire du camping ou sortir dans la nature","Handmade gift|Presente feito à mão|Cadeau fait main","Learn something new together|Aprender algo novo juntos|Apprendre quelque chose de nouveau ensemble","Deep talk about dreams and fears|Conversa profunda sobre sonhos e medos|Discussion profonde sur les rêves et les peurs","Plan a surprise for them|Organizar uma surpresa|Lui organiser une surprise","Weekend getaway|Escapada de fim de semana|Escapade du week-end","Write them a thank-you letter|Escrever uma carta de agradecimento|Lui écrire une lettre de remerciement","Fulfill a pending dream together|Realizar juntos um sonho pendente|Réaliser ensemble un rêve en attente",
+"Go out for drinks|Sair para tomar algo|Sortir prendre un verre","Walk hand in hand in the park|Caminhar de mãos dadas pelo parque|Marcher main dans la main dans le parc","Movie date|Encontro no cinema|Rendez-vous au cinéma","Dinner somewhere quiet|Jantar em um lugar tranquilo|Dîner dans un endroit calme","Cook dinner together|Cozinhar um jantar juntos|Cuisiner un dîner ensemble","Sunset picnic|Piquenique ao entardecer|Pique-nique au coucher du soleil","Stargazing|Observar as estrelas|Regarder les étoiles","Write them a sweet message|Escrever uma mensagem bonita|Lui écrire un joli message","Surprise date|Encontro surpresa|Rendez-vous surprise","Dance together|Dançar juntos|Danser ensemble","Relaxing day together|Dia de relax juntos|Journée détente ensemble","Look at photos and memories|Olhar fotos e lembranças|Regarder des photos et des souvenirs","One-day romantic getaway|Escapada romântica de um dia|Escapade romantique d'une journée","Gift made with love|Presente feito com carinho|Cadeau fait avec amour","Candlelit dinner|Jantar à luz de velas|Dîner aux chandelles","Talk about the future together|Conversar sobre o futuro juntos|Parler de l'avenir ensemble","Weekend trip|Viagem de fim de semana|Voyage du week-end","Write them a love letter|Escrever uma carta de amor|Lui écrire une lettre d'amour","Renew the bond's promise|Renovar a promessa do vínculo|Renouveler la promesse du lien","Unforgettable anniversary date|Encontro inesquecível de aniversário|Rendez-vous d'anniversaire inoubliable"];
+var MS=[].concat.apply([],MA).concat([].concat.apply([],MR));
+var DR=[["Cheat meal","Come ese antojo sin culpa: tu comida favorita.",30,"Cheat meal|Cheat meal|Cheat meal","Eat that craving guilt-free: your favorite food.|Coma aquela vontade sem culpa: sua comida favorita.|Mange cette envie sans culpabilité : ton plat préféré."],
+["Tarde libre","Una tarde sin obligaciones, solo para ti.",40,"Free afternoon|Tarde livre|Après-midi libre","An afternoon with no obligations, just for you.|Uma tarde sem obrigações, só para você.|Un après-midi sans obligations, rien que pour toi."],
+["Salida especial","Una salida a un lugar que tengas ganas de conocer.",60,"Special outing|Saída especial|Sortie spéciale","A trip somewhere you've been wanting to discover.|Um passeio a um lugar que você queira conhecer.|Une sortie dans un endroit que tu as envie de découvrir."],
+["Regalo para ti","Un regalo de tu elección para celebrar tu progreso.",100,"A gift for you|Presente para você|Un cadeau pour toi","A gift of your choice to celebrate your progress.|Um presente à sua escolha para celebrar seu progresso.|Un cadeau de ton choix pour fêter ta progression."],
+["Dormir hasta tarde","Una mañana entera sin alarma.",15,"Sleep in|Dormir até tarde|Faire la grasse matinée","A whole morning without an alarm.|Uma manhã inteira sem despertador.|Une matinée entière sans réveil."],
+["Postre favorito","Un postre grande, solo porque sí.",20,"Favorite dessert|Sobremesa favorita|Dessert préféré","A big dessert, just because.|Uma sobremesa grande, só porque sim.|Un gros dessert, juste comme ça."],
+["Pedir comida a domicilio","Elige lo que quieras y pídelo sin culpa.",25,"Order takeout|Pedir comida em casa|Commander à emporter","Pick whatever you want and order it guilt-free.|Escolha o que quiser e peça sem culpa.|Choisis ce que tu veux et commande sans culpabilité."],
+["Noche de películas","Maratón de pelis con snacks y sin interrupciones.",35,"Movie night|Noite de filmes|Soirée cinéma","A movie marathon with snacks and no interruptions.|Maratona de filmes com petiscos e sem interrupções.|Un marathon de films avec des snacks et sans interruption."],
+["Sesión de videojuegos","Una tarde entera jugando sin culpa.",40,"Gaming session|Sessão de videogame|Session de jeux vidéo","A whole afternoon of gaming, guilt-free.|Uma tarde inteira jogando sem culpa.|Un après-midi entier à jouer sans culpabilité."],
+["Spa en casa","Mascarilla, baño largo y música tranquila.",50,"Spa at home|Spa em casa|Spa à la maison","Face mask, long bath and calm music.|Máscara facial, banho longo e música tranquila.|Masque, long bain et musique douce."],
+["Capricho","Algo pequeño que tengas ganas desde hace tiempo.",70,"Treat yourself|Capricho|Petit plaisir","Something small you've wanted for a while.|Algo pequeno que você deseja há tempo.|Un petit quelque chose dont tu as envie depuis un moment."],
+["Excursión de un día","Un viaje corto a un lugar nuevo.",90,"Day trip|Passeio de um dia|Excursion d'une journée","A short trip to somewhere new.|Uma viagem curta a um lugar novo.|Un court voyage vers un nouveau lieu."],
+["Escapada de fin de semana","Un viaje para desconectar y recargar energía.",150,"Weekend getaway|Escapada de fim de semana|Escapade du week-end","A trip to unwind and recharge.|Uma viagem para desconectar e recarregar as energias.|Un voyage pour décompresser et recharger les batteries."]];
+var FIG=["<path d='M24 62 L30 30 L42 48 L50 24 L58 48 L70 30 L76 62 Z M24 62 H76 V70 H24 Z'/><circle cx='30' cy='27' r='4' fill='#e4002b' stroke='none'/><circle cx='50' cy='21' r='4' fill='#e4002b' stroke='none'/><circle cx='70' cy='27' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M50 32 C44 22 28 22 28 32 C28 42 44 42 50 32 C56 22 72 22 72 32 C72 42 56 42 50 32 Z'/><path d='M34 80 L66 52 M26 80 H74'/><circle cx='68' cy='50' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M26 28 V76 M74 28 V76 M21 28 H31 M69 28 H79 M21 76 H31 M69 76 H79'/><path d='M58 36 A16 16 0 1 0 58 64 A12 12 0 1 1 58 36 Z' fill='#e4002b' stroke='none'/>",
+"<path d='M28 50 L34 30 L42 42 L50 28 L58 42 L66 30 L72 50 Z'/><circle cx='50' cy='40' r='3' fill='#e4002b' stroke='none'/><circle cx='50' cy='64' r='8'/><path d='M50 72 V84 M44 78 H56'/>",
+"<circle cx='50' cy='56' r='16'/><path d='M34 56 H66 M50 40 V72 M50 40 V20 M43 27 H57'/><circle cx='50' cy='56' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M50 20 V82 M42 30 H58 M38 44 H62 M34 58 H66'/><circle cx='50' cy='20' r='3.5' fill='#e4002b' stroke='none'/>",
+"<path d='M38 68 C14 52 20 34 31 37 C36 39 38 44 38 44 C38 44 40 39 45 37 C56 34 62 52 38 68Z'/><path transform='translate(24 -8)' d='M38 68 C14 52 20 34 31 37 C36 39 38 44 38 44 C38 44 40 39 45 37 C56 34 62 52 38 68Z' fill='#e4002b' stroke='none'/>",
+"<path d='M28 56 H72 V68 H28 Z M32 56 V34 H68 V56 M32 34 L50 24 L68 34'/><circle cx='36' cy='76' r='8'/><circle cx='64' cy='76' r='8'/><circle cx='50' cy='46' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M50 18 L56 33 L70 25 L66 40 L82 44 L68 52 L78 66 L62 62 L58 78 L50 66 L42 78 L38 62 L22 66 L32 52 L18 44 L34 40 L30 25 L44 33 Z'/><circle cx='50' cy='50' r='9'/><circle cx='46' cy='48' r='1.8' fill='#e4002b' stroke='none'/><circle cx='54' cy='48' r='1.8' fill='#e4002b' stroke='none'/><path d='M46 55 Q50 59 54 55'/>",
+"<path d='M44 30 Q50 18 56 30 M40 36 H60 L64 42 H36 Z M38 42 V68 H62 V42 M44 68 V74 H56 V68 M72 26 V82'/><path d='M50 48 L52 54 H58 L53 58 L55 64 L50 60 L45 64 L47 58 L42 54 H48 Z' fill='#e4002b' stroke='none'/>",
+"<circle cx='50' cy='50' r='27'/><path d='M50 23 V77 M23 50 H77 M31 31 L69 69 M69 31 L31 69'/><circle cx='50' cy='50' r='7' fill='#e4002b'/>",
+"<path d='M50 22 V80 M28 34 H72 M28 34 L20 56 H36 Z M72 34 L64 56 H80 Z M36 80 H64'/><circle cx='50' cy='22' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M24 24 H76 M50 24 V58 M50 46 L36 60 M50 46 L64 60 M42 24 L50 34 L58 24'/><circle cx='50' cy='68' r='9' fill='#e4002b'/>",
+"<path d='M30 52 C30 28 70 28 70 52 C70 60 64 62 64 68 H36 C36 62 30 60 30 52Z M42 68 V78 M50 68 V78 M58 68 V78 M38 78 H62'/><circle cx='42' cy='52' r='6' fill='#e4002b' stroke='none'/><circle cx='58' cy='52' r='6' fill='#e4002b' stroke='none'/><path d='M50 58 L47 64 H53Z'/>",
+"<path d='M22 36 H44 L40 56 H26Z M56 62 H78 L74 82 H60Z'/><path d='M44 40 Q56 42 62 62' stroke='#e4002b'/><circle cx='62' cy='68' r='2.5' fill='#e4002b' stroke='none'/>",
+"<circle cx='50' cy='54' r='27'/><path d='M50 78 L65 31 L25 60 L75 60 L35 31 Z'/><path d='M30 26 Q26 16 34 12 M70 26 Q74 16 66 12' stroke='#e4002b'/>",
+"<path d='M36 38 H64 V82 H36 Z M30 38 V28 H36 V32 H44 V28 H56 V32 H64 V28 H70 V38 Z'/><path d='M58 12 L47 42 H55 L44 68 L66 36 H57 L64 12Z' fill='#e4002b' stroke='none'/>",
+"<path d='M50 20 L55 40 L78 34 L60 50 L74 70 L54 60 L50 82 L46 60 L26 70 L40 50 L22 34 L45 40Z'/><circle cx='22' cy='22' r='3' fill='#e4002b' stroke='none'/><circle cx='78' cy='22' r='3' fill='#e4002b' stroke='none'/><circle cx='22' cy='80' r='3' fill='#e4002b' stroke='none'/><circle cx='78' cy='80' r='3' fill='#e4002b' stroke='none'/>",
+"<path d='M58 22 A22 22 0 1 0 58 62 A16 16 0 1 1 58 22Z'/><path d='M20 82 V68 H28 V82 M72 82 V68 H80 V82'/><path d='M50 66 L46 74 H54Z' fill='#e4002b' stroke='none'/>",
+"<circle cx='50' cy='50' r='14' fill='#e4002b'/><path d='M50 18 V28 M50 72 V82 M18 50 H28 M72 50 H82 M27 27 L34 34 M66 66 L73 73 M73 27 L66 34 M34 66 L27 73'/>",
+"<path d='M22 56 H42 L72 30 V74 L42 56 H22Z'/><path d='M80 44 Q86 52 80 60 M86 36 Q98 52 86 68' stroke='#e4002b'/>",
+"<ellipse cx='50' cy='50' rx='22' ry='28'/><path d='M50 34 L60 50 L50 66 L40 50Z' fill='#e4002b' stroke='none'/><circle cx='22' cy='22' r='3'/><circle cx='78' cy='22' r='3'/><circle cx='22' cy='78' r='3'/><circle cx='78' cy='78' r='3'/>"];
+var ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+var LOGO='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#e4002b"/><polygon points="0,0 44,0 0,56" fill="#000"/><polygon points="100,100 56,100 100,44" fill="#000"/><polygon points="100,0 100,30 72,0" fill="#8f0019"/><polygon points="0,100 0,74 28,100" fill="#8f0019"/><polygon points="50.0,2.0 60.5,19.7 79.4,11.5 77.5,32.0 97.6,36.5 84.0,52.0 97.6,67.5 77.5,72.0 79.4,92.5 60.5,84.3 50.0,102.0 39.5,84.3 20.6,92.5 22.5,72.0 2.4,67.5 16.0,52.0 2.4,36.5 22.5,32.0 20.6,11.5 39.5,19.7" fill="#000" stroke="#f6f6f6" stroke-width="1.8" stroke-linejoin="miter"/><polygon points="29,25 71,25 85,40 85,62 69,80 31,80 15,62 15,40" fill="#f6f6f6" stroke="#000" stroke-width="3.5" stroke-linejoin="miter"/><polygon points="16,36 84,36 80,53 62,55 50,49 38,55 20,53" fill="#000"/><polygon points="24,51 34,40 44,51 38,51 34,46 30,51" fill="#f6f6f6"/><polygon points="56,51 66,40 76,51 70,51 66,46 62,51" fill="#f6f6f6"/><polygon points="21,58 50,67 79,58 73,70 62,78 38,78 27,70" fill="#000"/><polygon points="30,60 50,67 70,60 66,65 50,71 34,65" fill="#f6f6f6"/><polygon points="40,78 60,78 56,73 44,73" fill="#e4002b"/></svg>';
 var S=load(),tab="amigos",det=null,rf="pend",sel={};
+var LI=Math.max(0,LANGS.indexOf(S.lang||(navigator.language||"es").slice(0,2)));
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.amigos)return d}catch(e){}return{amigos:[],recompensas:[],registro:[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function t(k){var p=(D[k]||k).split("|"),s=p[LI]||p[0],i;for(i=1;i<arguments.length;i++)s=s.replace("{"+(i-1)+"}",arguments[i]);return s}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function umbral(n){return 40+n*20}
 function pts(){return S.puntos||0}
 function cost(r){return r.costo||20}
+function misiones(a){return(a.tipo==="romantico"?MR:MA)[Math.min(a.nivel,10)-1]}
 function xpM(n,i){return 10+5*n+5*i}
-var popA=null,LOGO='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#e4002b"/><path d="M0 74L100 48V100H0z" fill="#8f0019"/><circle cx="50" cy="52" r="34" fill="#f6f6f6" stroke="#000" stroke-width="5"/><rect x="21" y="39" width="26" height="17" rx="7" fill="#000"/><rect x="53" y="39" width="26" height="17" rx="7" fill="#000"/><path d="M47 45h6" stroke="#000" stroke-width="4"/><path d="M27 44h8M59 44h8" stroke="#f6f6f6" stroke-width="2.5" stroke-linecap="round"/><path d="M30 63q20 22 40 0z" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M36 65h28" stroke="#f6f6f6" stroke-width="3"/></svg>';
-function icono(r){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="'+(r?"M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z":"M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.6l1.4-7.1-5.3-5 7.2-.9z")+'"/></svg>'}
-function contador(a,big){var h='<div class="cnt'+(big?" big":"")+'" role="img" aria-label="Nivel '+a.nivel+' de 10">',k,r=a.tipo==="romantico";for(k=1;k<=10;k++)h+='<span class="'+(k<=a.nivel?"on":"")+(popA&&popA.id===a.id&&k>popA.from&&k<=a.nivel?" pop":"")+'">'+icono(r)+'</span>';return h+'</div>'}
-function subeNivel(am,ups){var r=am.tipo==="romantico",h="",k;for(k=0;k<24;k++)h+='<i class="cf" style="left:'+(Math.random()*100|0)+'%;width:'+(16+(Math.random()*22|0))+'px;animation-delay:'+(Math.random()*.9).toFixed(2)+'s;animation-duration:'+(1.6+Math.random()*1.5).toFixed(2)+'s">'+icono(r)+'</i>';$("cfd").innerHTML=h;$("lvlt").innerHTML='<small class="up">¡SUBISTE DE NIVEL!</small>'+esc(am.nombre)+'<br>Nivel '+am.nivel+'<span>¡+'+(10*ups)+' puntos para canjear!</span>';$("lvl").classList.add("show")}
-function cierraLvl(){$("lvl").classList.remove("show");if(popA){render();var p=popA;setTimeout(function(){if(popA===p)popA=null},1500)}}
-var ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
-function emblema(i){var n=3+i%6,p=[],k,r,t;for(k=0;k<n*2;k++){r=k%2?16:42;t=Math.PI*k/n-Math.PI/2;p.push((50+r*Math.cos(t)).toFixed(1)+","+(50+r*Math.sin(t)).toFixed(1))}
- return '<svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#e4002b" stroke-width="2"/><circle cx="50" cy="50" r="'+(30+i%4*3)+'" fill="none" stroke="#f6f6f6" stroke-width="1" stroke-dasharray="'+(2+i%3*2)+' 3"/><polygon points="'+p.join(" ")+'" fill="'+(i%2?"#e4002b":"none")+'" stroke="#f6f6f6" stroke-width="2.5" stroke-linejoin="round" transform="rotate('+(i*23%360)+' 50 50)"/><circle cx="50" cy="50" r="7" fill="#f6f6f6"/></svg>'}
-function carta(a,big){var i=Math.max(0,ARC.indexOf(a.arcano));return '<div class="tarot '+(big?"big":"mini")+'"><div class="tn">'+ROM[i]+'</div>'+emblema(i)+(big?'<div class="tname">'+esc(a.arcano)+'</div><div class="tlv">NIVEL '+a.nivel+(a.tipo==="romantico"?" ♥":"")+'</div>':'<div class="tn">'+a.nivel+'</div>')+'</div>'}
-function lockXp(x){var o=$("mx");if(x!=null)o.textContent=x;[].forEach.call(document.querySelectorAll('[data-id="mx"]'),function(b){b.disabled=x!=null});$("xl").textContent=x!=null?"XP fija de esta misión":"XP de misión propia"}
-function sembrar(){var v=S.base||0;if(v>=2)return;S.base=2;(v<1?[["Cheat meal","Come ese antojo sin culpa: tu comida favorita.",30],["Tarde libre","Una tarde sin obligaciones, solo para ti.",40],["Salida especial","Una salida a un lugar que tengas ganas de conocer.",60],["Regalo para ti","Un regalo de tu elección para celebrar tu progreso.",100]]:[]).concat([["Dormir hasta tarde","Una mañana entera sin alarma.",15],["Postre favorito","Un postre grande, solo porque sí.",20],["Pedir comida a domicilio","Elige lo que quieras y pídelo sin culpa.",25],["Noche de películas","Maratón de pelis con snacks y sin interrupciones.",35],["Sesión de videojuegos","Una tarde entera jugando sin culpa.",40],["Spa en casa","Mascarilla, baño largo y música tranquila.",50],["Capricho","Algo pequeño que tengas ganas desde hace tiempo.",70],["Excursión de un día","Un viaje corto a un lugar nuevo.",90],["Escapada de fin de semana","Un viaje para desconectar y recargar energía.",150]]).forEach(function(x){S.recompensas.push({id:uid(),amigoId:"",titulo:x[0],desc:x[1],costo:x[2],estado:"pendiente",t:Date.now()})});save()}
-function misiones(a){var L=a.tipo==="romantico"?MR:MA;return L[Math.min(a.nivel,10)-1]}
-function fecha(t){return new Date(t).toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric"})}
+function fecha(x){return new Date(x).toLocaleDateString(LANGS[LI],{day:"numeric",month:"short",year:"numeric"})}
 function amigo(id){return S.amigos.filter(function(a){return a.id===id})[0]}
-function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2200)}
-function bar(a){var p=a.nivel>=10?100:Math.round(a.xp/umbral(a.nivel)*100);return '<div class="bar"><i style="width:'+p+'%"></i></div><div class="xp">'+(a.nivel>=10?"Nivel máximo":a.xp+" / "+umbral(a.nivel)+" XP")+'</div>'}
-function empty(t,d,b,a){return '<div class="empty"><b>'+t+'</b>'+d+(b?'<br><button class="btn" data-a="'+a+'">'+b+'</button>':'')+'</div>'}
-function reward(r,showFor,tienda){var a=amigo(r.amigoId),ok=r.estado==="canjeada";return '<div class="card'+(ok?" done":"")+'" style="cursor:default"><div class="name" style="font-size:22px">'+esc(r.titulo)+'</div>'+(r.desc?'<div style="margin-top:4px">'+esc(r.desc)+'</div>':'')+'<div class="row" style="margin-top:8px"><span>'+(showFor?'<span class="tag">Para</span>'+esc(a?a.nombre:"Ti"):"")+(ok?' <span class="xp">Canjeada '+fecha(r.fechaCanje)+'</span>':"")+' <span class="tag">'+cost(r)+' pts</span></span>'+(ok?'':'<span>'+(tienda?'<button class="btn sm" data-a="canje" data-id="'+r.id+'"'+(pts()<cost(r)?' disabled':'')+'>Canjear</button>':'')+' <button class="btn sm ghost" data-a="delr" data-id="'+r.id+'" aria-label="Eliminar recompensa">✕</button></span>')+'</div></div>'}
+function arcN(a){var i=ARC.indexOf(a);return LI&&i>=0?ARCT[LI-1][i]:a}
+function trM(x){var i=MS.indexOf(x);return LI&&i>=0?MX[i].split("|")[LI-1]:x}
+function trR(x,k){var w=DR.filter(function(r){return r[k]===x})[0];return LI&&w?w[k+3].split("|")[LI-1]:x}
+function regTxt(x){var m,k=x.tipo,n=x.n,l=x.l,ti=x.ti,q=x.texto||"";
+ if(n===undefined){if(m=q.match(/^(.*) alcanzó el nivel (\d+) \(\+10 puntos\)$/)){n=m[1];l=m[2]}else if(m=q.match(/^(.*) bajó al nivel (\d+)$/)){n=m[1];l=m[2]}else if(m=q.match(/^Canjeada: (.*?)(?: \(([^()]*)\))?$/)){ti=m[1];n=m[2]||""}else return q}
+ if(k==="nivel")return t("rlv",n,l);if(k==="baja")return t("rlw",n,l);return t("rrd",trR(ti,0)+(n?" ("+n+")":""))}
+function toast(x){var e=$("toast");e.textContent=x;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2200)}
+function lockXp(x){var o=$("mx");if(x!=null)o.textContent=x;[].forEach.call(document.querySelectorAll('[data-id="mx"]'),function(b){b.disabled=x!=null});$("xl").textContent=t(x!=null?"xpf":"xpo")}
+function sembrar(){var v=S.base||0;if(v>=2)return;S.base=2;(v<1?DR.slice(0,4):[]).concat(DR.slice(4)).forEach(function(x){S.recompensas.push({id:uid(),amigoId:"",titulo:x[0],desc:x[1],costo:x[2],estado:"pendiente",t:Date.now()})});save()}
+function icono(r){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="'+(r?"M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z":"M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.6l1.4-7.1-5.3-5 7.2-.9z")+'"/></svg>'}
+function contador(a,big){var h='<div class="cnt'+(big?" big":"")+'" role="img" aria-label="'+t("lvlw",a.nivel)+' / 10">',k,r=a.tipo==="romantico";for(k=1;k<=10;k++)h+='<span class="'+(k<=a.nivel?"on":"")+'">'+icono(r)+'</span>';return h+'</div>'}
+function emblema(i){return "<svg class='emb' viewBox='0 0 100 100' aria-hidden='true'><circle cx='50' cy='50' r='47' fill='none' stroke='#e4002b' stroke-width='2'/><circle cx='50' cy='50' r='41' fill='#1a0004' stroke='#f6f6f6' stroke-width='1' stroke-dasharray='3 3'/><g fill='none' stroke='#f6f6f6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>"+FIG[i]+"</g></svg>"}
+function carta(a,big){var i=Math.max(0,ARC.indexOf(a.arcano));return '<div class="tarot '+(big?"big":"mini")+'"><div class="tn">'+ROM[i]+'</div>'+emblema(i)+(big?'<div class="tname">'+esc(arcN(a.arcano))+'</div><div class="tlv">'+t("lvlw",a.nivel).toUpperCase()+(a.tipo==="romantico"?" ♥":"")+'</div>':'<div class="tn">'+a.nivel+'</div>')+'</div>'}
+function bar(a){var p=a.nivel>=10?100:Math.round(a.xp/umbral(a.nivel)*100);return '<div class="bar"><i style="width:'+p+'%"></i></div><div class="xp">'+(a.nivel>=10?t("lvmax"):a.xp+" / "+umbral(a.nivel)+" XP")+'</div>'}
+function empty(tt,d,b,a){return '<div class="empty"><b>'+tt+'</b>'+d+(b?'<br><button class="btn" data-a="'+a+'">'+b+'</button>':'')+'</div>'}
+function reward(r,showFor,tienda){var a=amigo(r.amigoId),ok=r.estado==="canjeada";return '<div class="card'+(ok?" done":"")+'" style="cursor:default"><div class="name" style="font-size:22px">'+esc(trR(r.titulo,0))+'</div>'+(r.desc?'<div style="margin-top:4px">'+esc(trR(r.desc,1))+'</div>':'')+'<div class="row" style="margin-top:8px"><span>'+(showFor?'<span class="tag">'+t("for")+'</span>'+esc(a?a.nombre:t("you")):"")+(ok?' <span class="xp">'+t("redon",fecha(r.fechaCanje))+'</span>':"")+' <span class="tag">'+cost(r)+' pts</span></span>'+(ok?'':'<span>'+(tienda?'<button class="btn sm" data-a="canje" data-id="'+r.id+'"'+(pts()<cost(r)?' disabled':'')+'>'+t("redeem")+'</button>':'')+' <button class="btn sm ghost" data-a="delr" data-id="'+r.id+'" aria-label="'+t("del")+'">✕</button></span>')+'</div></div>'}
 function render(){
- var m=$("main"),h="";
- $("back").hidden=!det;var vk=det?"d"+det:tab;if(vk!==render.k){render.k=vk;[m,$("ttl")].forEach(function(e){e.classList.remove("enter");void e.offsetWidth;e.classList.add("enter")})}
- $("ttl").textContent=det?"Vínculo":{amigos:"Amigos",recs:"Recompensas",reg:"Registro"}[tab];
- $("nav").innerHTML=["amigos|Amigos","recs|Recompensas","reg|Registro"].map(function(x){x=x.split("|");return '<button data-a="tab" data-id="'+x[0]+'" class="'+(!det&&tab===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("");
+ var m=$("main"),h="",vk=det?"d"+det:tab;
+ $("back").hidden=!det;$("lang").textContent=LANGS[LI].toUpperCase();
+ if(vk!==render.k){render.k=vk;[m,$("ttl")].forEach(function(e){e.classList.remove("enter");void e.offsetWidth;e.classList.add("enter")})}
+ $("ttl").textContent=det?t("bond"):t({amigos:"tab_a",recs:"tab_r",reg:"tab_g"}[tab]);
+ $("nav").innerHTML=[["amigos","tab_a"],["recs","tab_r"],["reg","tab_g"]].map(function(x){return '<button data-a="tab" data-id="'+x[0]+'" class="'+(!det&&tab===x[0]?"on":"")+'">'+t(x[1])+'</button>'}).join("");
  if(det){var a=amigo(det);if(!a){det=null;return render()}
   var rs=S.recompensas.filter(function(r){return r.amigoId===a.id});
-  h='<div class="hero">'+carta(a,1)+'</div><div class="card" style="cursor:default"><div class="row"><div><div class="arc">'+(a.tipo==="romantico"?"♥ Romántico · ":"")+esc(a.arcano)+'</div><div class="name" style="font-size:34px">'+esc(a.nombre)+'</div>'+contador(a,1)+'</div><div class="lv"><small>NIVEL</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'+
-  '<div class="acts"><button class="btn" data-a="mision">Empezar misión</button><button class="btn alt" data-a="nrec" data-id="'+a.id+'">+ Recompensa</button></div>'+
-  '<div class="sec">Recompensas</div>'+(rs.length?rs.map(function(r){return reward(r,false)}).join(""):'<div class="xp">Aún no hay recompensas para '+esc(a.nombre)+'.</div>')+
-  '<div class="sec">Misiones completadas</div>'+((a.misiones||[]).length?a.misiones.slice().reverse().map(function(x){return '<div class="log">'+esc(x.texto)+'<small>+'+x.xp+' XP · '+fecha(x.t)+'</small></div>'}).join(""):'<div class="xp">Todavía no has completado misiones con este confidente.</div>')+
-  '<div style="margin-top:24px"><button class="btn ghost sm" data-a="dela">Eliminar vínculo</button></div>';
+  h='<div class="hero">'+carta(a,1)+'</div><div class="card" style="cursor:default"><div class="row"><div><div class="arc">'+(a.tipo==="romantico"?"♥ "+t("romo")+" · ":"")+esc(arcN(a.arcano))+'</div><div class="name" style="font-size:34px">'+esc(a.nombre)+'</div>'+contador(a,1)+'</div><div class="lv"><small>'+t("lvl")+'</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'+
+  '<div class="acts"><button class="btn" data-a="mision">'+t("start")+'</button><button class="btn alt" data-a="nrec" data-id="'+a.id+'">'+t("plusr")+'</button></div>'+
+  '<div class="sec">'+t("rews")+'</div>'+(rs.length?rs.map(function(r){return reward(r,false)}).join(""):'<div class="xp">'+t("norew",esc(a.nombre))+'</div>')+
+  '<div class="sec">'+t("misd")+'</div>'+((a.misiones||[]).length?a.misiones.slice().reverse().map(function(x){return '<div class="log">'+esc(trM(x.texto))+'<small>+'+x.xp+' XP · '+fecha(x.t)+'</small></div>'}).join(""):'<div class="xp">'+t("nomis")+'</div>')+
+  '<div class="acts" style="margin-top:24px"><button class="btn ghost sm" data-a="bajar"'+(a.nivel<=1?" disabled":"")+'>▼ '+t("lower")+'</button><button class="btn ghost sm" data-a="dela">'+t("delb")+'</button></div>';
  }else if(tab==="amigos"){
-  h=S.amigos.length?S.amigos.map(function(a){return '<div class="card" data-a="open" data-id="'+a.id+'"><div class="row"><div class="who">'+carta(a,0)+'<div><div class="arc">'+(a.tipo==="romantico"?"♥ ":"")+esc(a.arcano)+'</div><div class="name">'+esc(a.nombre)+'</div>'+contador(a)+'</div></div><div class="lv"><small>NIVEL</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'}).join("")+'<button class="btn fab" data-a="nuevo">+ Vínculo</button>':empty("Sin confidentes","Registra a tu primer amigo para empezar a forjar vínculos.","Crear vínculo","nuevo");
+  h=S.amigos.length?S.amigos.map(function(a){return '<div class="card" data-a="open" data-id="'+a.id+'"><div class="row"><div class="who">'+carta(a,0)+'<div><div class="arc">'+(a.tipo==="romantico"?"♥ ":"")+esc(arcN(a.arcano))+'</div><div class="name">'+esc(a.nombre)+'</div>'+contador(a)+'</div></div><div class="lv"><small>'+t("lvl")+'</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'}).join("")+'<button class="btn fab" data-a="nuevo">'+t("plusb")+'</button>':empty(t("e1t"),t("e1d"),t("newb"),"nuevo");
  }else if(tab==="recs"){
   var p=S.recompensas.filter(function(r){return r.estado==="pendiente"}),c=S.recompensas.filter(function(r){return r.estado==="canjeada"}),l=rf==="pend"?p:c;
-  h='<div class="card" style="cursor:default"><div class="row"><div><div class="arc">Tus puntos</div><div class="name">Canje de recompensas</div></div><div class="lv"><small>PUNTOS</small>'+pts()+'</div></div><div class="xp">Ganas 10 puntos cada vez que un confidente sube de nivel.</div></div>'+'<div class="seg"><button class="btn sm '+(rf==="pend"?"":"ghost")+'" data-a="rf" data-id="pend">Pendientes ('+p.length+')</button><button class="btn sm '+(rf==="ok"?"":"ghost")+'" data-a="rf" data-id="ok">Canjeadas ('+c.length+')</button></div>'+
-  (l.length?l.map(function(r){return reward(r,true,true)}).join(""):empty(rf==="pend"?"Nada pendiente":"Nada canjeado","Las recompensas compartidas aparecerán aquí.",null))+
-  '<button class="btn fab" data-a="nrec">+ Recompensa</button>';
+  h='<div class="card" style="cursor:default"><div class="row"><div><div class="arc">'+t("mypts")+'</div><div class="name">'+t("ptsn")+'</div></div><div class="lv"><small>'+t("pts")+'</small>'+pts()+'</div></div><div class="xp">'+t("ptsi")+'</div></div>'+
+  '<div class="seg"><button class="btn sm '+(rf==="pend"?"":"ghost")+'" data-a="rf" data-id="pend">'+t("pend",p.length)+'</button><button class="btn sm '+(rf==="ok"?"":"ghost")+'" data-a="rf" data-id="ok">'+t("done",c.length)+'</button></div>'+
+  (l.length?l.map(function(r){return reward(r,true,true)}).join(""):empty(t(rf==="pend"?"e2t":"e3t"),t("e2d"),null))+
+  '<button class="btn fab" data-a="nrec">'+t("plusr")+'</button>';
  }else{
-  h=S.registro.length?S.registro.slice().reverse().map(function(x){return '<div class="log"><span class="tag">'+(x.tipo==="nivel"?"Nivel":"Canje")+'</span>'+esc(x.texto)+'<small>'+fecha(x.t)+'</small></div>'}).join(""):empty("Registro vacío","Aquí verás los niveles alcanzados y las recompensas canjeadas.",null);
+  h=S.registro.length?S.registro.slice().reverse().map(function(x){return '<div class="log"><span class="tag">'+t("tg_"+x.tipo)+'</span>'+esc(regTxt(x))+'<small>'+fecha(x.t)+'</small></div>'}).join(""):empty(t("e4t"),t("e4d"),null);
  }
  m.innerHTML=h;
 }
-function open_(h){$("sheet").innerHTML=h;$("ov").classList.add("show");var i=$("sheet").querySelector("input,textarea");if(i&&i.type!=="range")setTimeout(function(){i.focus()},50)}
+function open_(h){$("sheet").innerHTML=h;$("ov").classList.add("show");var i=$("sheet").querySelector("input,textarea");if(i)setTimeout(function(){i.focus()},50)}
 function close_(){$("ov").classList.remove("show")}
-function confirm_(t,d,label,fn){open_('<h2>'+t+'</h2><div>'+d+'</div><div class="acts"><button class="btn ghost" data-a="x">Cancelar</button><button class="btn" id="ok">'+label+'</button></div>');$("ok").onclick=function(){close_();fn()}}
-function stepper(id,v,min,max,st){return '<div class="step"><button class="btn ghost" data-a="st" data-id="'+id+'" data-d="-'+st+'" aria-label="Menos">−</button><output id="'+id+'" data-min="'+min+'" data-max="'+max+'">'+v+'</output><button class="btn" data-a="st" data-id="'+id+'" data-d="'+st+'" aria-label="Más">+</button></div>'}
-function formNuevo(){
- sel={tipo:"amistad"};open_('<h2>Crear vínculo</h2><label for="fn">Nombre</label><input id="fn" maxlength="30" placeholder="Nombre de tu amigo"><label>Tipo de vínculo</label><div class="seg"><button class="btn sm tp" data-a="tipo" data-id="amistad">Amistad</button><button class="btn sm ghost tp" data-a="tipo" data-id="romantico">♥ Romántico</button></div><label for="fa">Arcano</label><select id="fa">'+ARC.map(function(x){return '<option>'+x+'</option>'}).join("")+'</select><label>Nivel inicial</label>'+stepper("fl",1,1,10,1)+'<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">Cancelar</button><button class="btn" data-a="guardaA">Crear vínculo</button></div>');
+function confirm_(q,d,label,fn){open_('<h2>'+q+'</h2><div>'+d+'</div><div class="acts"><button class="btn ghost" data-a="x">'+t("cancel")+'</button><button class="btn" id="ok">'+label+'</button></div>');$("ok").onclick=function(){close_();fn()}}
+function stepper(id,v,min,max,st){return '<div class="step"><button class="btn ghost" data-a="st" data-id="'+id+'" data-d="-'+st+'" aria-label="−">−</button><output id="'+id+'" data-min="'+min+'" data-max="'+max+'">'+v+'</output><button class="btn" data-a="st" data-id="'+id+'" data-d="'+st+'" aria-label="+">+</button></div>'}
+function formNuevo(){sel={tipo:"amistad"};
+ open_('<h2>'+t("newb")+'</h2><label for="fn">'+t("name")+'</label><input id="fn" maxlength="30" placeholder="'+esc(t("nameph"))+'"><label>'+t("btype")+'</label><div class="seg"><button class="btn sm tp" data-a="tipo" data-id="amistad">'+t("friend")+'</button><button class="btn sm ghost tp" data-a="tipo" data-id="romantico">♥ '+t("romo")+'</button></div><label for="fa">'+t("arcana")+'</label><select id="fa">'+ARC.map(function(x){return '<option value="'+x+'">'+esc(arcN(x))+'</option>'}).join("")+'</select><label>'+t("ilvl")+'</label>'+stepper("fl",1,1,10,1)+'<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">'+t("cancel")+'</button><button class="btn" data-a="guardaA">'+t("newb")+'</button></div>');
 }
 function formRec(pre){
- if(!S.amigos.length){open_('<h2>Sin confidentes</h2><div>Necesitas al menos un vínculo para asignar una recompensa.</div><div class="acts"><button class="btn ghost" data-a="x">Cerrar</button><button class="btn" data-a="nuevo">Crear vínculo</button></div>');return}
- open_('<h2>Añadir recompensa</h2><label for="rt">Título</label><input id="rt" maxlength="60" placeholder="Ej. Cena en su restaurante favorito"><label for="rd">Descripción</label><textarea id="rd" maxlength="240" placeholder="Detalles de la recompensa"></textarea><label for="rp">Para</label><select id="rp"><option value="">Para ti</option>'+S.amigos.map(function(a){return '<option value="'+a.id+'"'+(a.id===pre?" selected":"")+'>'+esc(a.nombre)+'</option>'}).join("")+'</select><label>Costo en puntos</label>'+stepper("rc",20,5,200,5)+'<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">Cancelar</button><button class="btn" data-a="guardaR">Guardar</button></div>');
+ if(!S.amigos.length){open_('<h2>'+t("e1t")+'</h2><div>'+t("needb")+'</div><div class="acts"><button class="btn ghost" data-a="x">'+t("close")+'</button><button class="btn" data-a="nuevo">'+t("newb")+'</button></div>');return}
+ open_('<h2>'+t("addr")+'</h2><label for="rt">'+t("rt")+'</label><input id="rt" maxlength="60" placeholder="'+esc(t("rtph"))+'"><label for="rd">'+t("rd")+'</label><textarea id="rd" maxlength="240" placeholder="'+esc(t("rdph"))+'"></textarea><label for="rp">'+t("for")+'</label><select id="rp"><option value="">'+t("foryou")+'</option>'+S.amigos.map(function(a){return '<option value="'+a.id+'"'+(a.id===pre?" selected":"")+'>'+esc(a.nombre)+'</option>'}).join("")+'</select><label>'+t("cost")+'</label>'+stepper("rc",20,5,200,5)+'<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">'+t("cancel")+'</button><button class="btn" data-a="guardaR">'+t("save")+'</button></div>');
 }
-function formMision(){
- sel={m:""};
- open_('<h2>Nueva misión</h2><label>Misiones sugeridas del nivel '+amigo(det).nivel+(amigo(det).tipo==="romantico"?" ♥":"")+'</label><div class="chips">'+misiones(amigo(det)).map(function(x,i){return '<button class="chip" data-a="chip" data-i="'+i+'">'+x+' <b>+'+xpM(amigo(det).nivel,i)+' XP</b></button>'}).join("")+'</div><label for="mt">O escribe la tuya</label><input id="mt" maxlength="60" placeholder="Misión personalizada"><label id="xl">XP de misión propia</label>'+stepper("mx",20,5,100,5)+'<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">Cancelar</button><button class="btn" data-a="completa">Completar</button></div>');
+function formMision(){var a=amigo(det);sel={m:"",i:null};
+ open_('<h2>'+t("newm")+'</h2><label>'+t("sugg",a.nivel)+(a.tipo==="romantico"?" ♥":"")+'</label><div class="chips">'+misiones(a).map(function(x,i){return '<button class="chip" data-a="chip" data-i="'+i+'">'+esc(trM(x))+' <b>+'+xpM(a.nivel,i)+' XP</b></button>'}).join("")+'</div><label for="mt">'+t("own")+'</label><input id="mt" maxlength="60" placeholder="'+esc(t("ownph"))+'"><label id="xl">'+t("xpo")+'</label>'+stepper("mx",20,5,100,5)+'<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">'+t("cancel")+'</button><button class="btn" data-a="completa">'+t("complete")+'</button></div>');
 }
-function subir(a,xp,texto){
- a.misiones=a.misiones||[];a.misiones.push({texto:texto,xp:xp,t:Date.now()});
- var ups=0;a.xp+=xp;
- while(a.nivel<10&&a.xp>=umbral(a.nivel)){a.xp-=umbral(a.nivel);a.nivel++;ups++;S.puntos=pts()+10;S.registro.push({tipo:"nivel",texto:a.nombre+" alcanzó el nivel "+a.nivel+" (+10 puntos)",t:Date.now()})}
- if(a.nivel>=10)a.xp=0;
- save();return ups;
-}
+function formIdioma(){open_('<h2>'+t("langh")+'</h2>'+LANGS.map(function(c,i){return '<button class="btn'+(i===LI?"":" ghost")+'" style="width:100%;margin-bottom:8px" data-a="setlang" data-id="'+i+'">'+LN[i]+'</button>'}).join(""))}
+function subir(a,xp,texto){a.misiones=a.misiones||[];a.misiones.push({texto:texto,xp:xp,t:Date.now()});var ups=0;a.xp+=xp;
+ while(a.nivel<10&&a.xp>=umbral(a.nivel)){a.xp-=umbral(a.nivel);a.nivel++;ups++;S.puntos=pts()+10;S.registro.push({tipo:"nivel",n:a.nombre,l:a.nivel,t:Date.now()})}
+ if(a.nivel>=10)a.xp=0;save();return ups}
+function overlay(am,from,to){var up=to>from,r=am.tipo==="romantico",lo=Math.min(from,to),hi=Math.max(from,to),c='<div class="cnt big ov">',h="",k;
+ for(k=1;k<=10;k++){c+='<span class="'+(k<=lo?"on":k<=hi?(up?"gain":"lose"):"")+'"'+(k>lo&&k<=hi?' style="animation-delay:'+(.7+(up?k-from-1:from-k)*.4).toFixed(2)+'s"':"")+'>'+icono(r)+'</span>'}
+ c+='</div>';
+ for(k=0;k<24;k++)h+='<i class="cf" style="left:'+(Math.random()*100|0)+'%;width:'+(16+(Math.random()*22|0))+'px;animation-delay:'+(Math.random()*.9).toFixed(2)+'s;animation-duration:'+(1.6+Math.random()*1.5).toFixed(2)+'s">'+icono(r)+'</i>';
+ $("cfd").innerHTML=h;
+ $("lvlt").innerHTML='<small class="up">'+t(up?"up":"down")+'</small>'+esc(am.nombre)+'<br>'+t("lvlw",to)+c+(up?'<span>'+t("ovp",10*(to-from))+'</span>':'');
+ $("lvl").className="show"+(up?"":" down")}
+function cierraLvl(){$("lvl").className=""}
 document.addEventListener("click",function(e){
- var t=e.target.closest("[data-a]");if(!t){if(e.target.id==="ov")close_();return}
- var a=t.dataset.a,id=t.dataset.id;
+ var el=e.target.closest("[data-a]");if(!el){if(e.target.id==="ov")close_();return}
+ var a=el.dataset.a,id=el.dataset.id;
  if(a==="tab"){tab=id;det=null;render();$("main").scrollTop=0}
  else if(a==="open"){det=id;render();$("main").scrollTop=0}
  else if(a==="rf"){rf=id;render()}
  else if(a==="x")close_();
+ else if(a==="lang")formIdioma();
+ else if(a==="setlang"){LI=+id;S.lang=LANGS[LI];save();document.documentElement.lang=LANGS[LI];close_();render()}
  else if(a==="nuevo")formNuevo();
  else if(a==="nrec")formRec(id);
  else if(a==="mision")formMision();
- else if(a==="st"){var o=$(id),v=+o.textContent+ +t.dataset.d;o.textContent=Math.max(+o.dataset.min,Math.min(+o.dataset.max,v))}
- else if(a==="tipo"){sel.tipo=id;[].forEach.call(document.querySelectorAll(".tp"),function(c){c.classList.toggle("ghost",c!==t)})}
- else if(a==="chip"){sel.i=+t.dataset.i;sel.m=misiones(amigo(det))[sel.i];lockXp(xpM(amigo(det).nivel,sel.i));[].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c===t)});$("mt").value=""}
- else if(a==="guardaA"){var n=$("fn").value.trim();if(!n){$("er").textContent="Escribe un nombre para continuar.";return}
-  var nv={id:uid(),tipo:sel.tipo==="romantico"?"romantico":"amistad",nombre:n,arcano:$("fa").value,nivel:+$("fl").textContent,xp:0,misiones:[]};S.amigos.push(nv);save();close_();tab="amigos";det=nv.id;render();toast("Vínculo creado")}
- else if(a==="guardaR"){var ti=$("rt").value.trim();if(!ti){$("er").textContent="Añade un título para la recompensa.";return}
-  S.recompensas.push({id:uid(),amigoId:$("rp").value,costo:+$("rc").textContent,titulo:ti,desc:$("rd").value.trim(),estado:"pendiente",t:Date.now()});save();close_();rf="pend";render();toast("Recompensa añadida")}
- else if(a==="completa"){var tx=$("mt").value.trim()||sel.m;if(!tx){$("er").textContent="Elige una misión o escribe una propia.";return}
-  var am=amigo(det),xp=(sel.i!=null&&!$("mt").value.trim())?xpM(am.nivel,sel.i):+$("mx").textContent,lv0=am.nivel,ups=subir(am,xp,tx);popA=ups?{id:am.id,from:lv0}:null;close_();render();
-  if(ups){subeNivel(am,ups)}else toast("+"+xp+" XP")}
- else if(a==="canje"){var r=S.recompensas.filter(function(x){return x.id===id})[0],f=amigo(r.amigoId);if(pts()<cost(r)){toast("Te faltan "+(cost(r)-pts())+" puntos");return}
-  confirm_("¿Canjear?","Vas a canjear «"+esc(r.titulo)+"»"+(f?" para "+esc(f.nombre):"")+". Costo: "+cost(r)+" puntos.","Canjear",function(){r.estado="canjeada";r.fechaCanje=Date.now();S.puntos=pts()-cost(r);S.registro.push({tipo:"canje",texto:"Canjeada: "+r.titulo+(f?" ("+f.nombre+")":""),t:Date.now()});save();render();toast("¡Canjeada!")})}
- else if(a==="delr"){confirm_("¿Eliminar recompensa?","Esta acción no se puede deshacer.","Eliminar",function(){S.recompensas=S.recompensas.filter(function(x){return x.id!==id});save();render()})}
- else if(a==="dela"){var d=amigo(det);confirm_("¿Eliminar vínculo?","Se borrarán "+esc(d.nombre)+", sus misiones y sus recompensas. No se puede deshacer.","Eliminar",function(){S.amigos=S.amigos.filter(function(x){return x.id!==d.id});S.recompensas=S.recompensas.filter(function(x){return x.amigoId!==d.id});save();det=null;render();toast("Vínculo eliminado")})}
+ else if(a==="st"){var o=$(id),v=+o.textContent+ +el.dataset.d;o.textContent=Math.max(+o.dataset.min,Math.min(+o.dataset.max,v))}
+ else if(a==="tipo"){sel.tipo=id;[].forEach.call(document.querySelectorAll(".tp"),function(c){c.classList.toggle("ghost",c!==el)})}
+ else if(a==="chip"){sel.i=+el.dataset.i;sel.m=misiones(amigo(det))[sel.i];lockXp(xpM(amigo(det).nivel,sel.i));[].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c===el)});$("mt").value=""}
+ else if(a==="guardaA"){var n=$("fn").value.trim();if(!n){$("er").textContent=t("errn");return}
+  var nv={id:uid(),tipo:sel.tipo==="romantico"?"romantico":"amistad",nombre:n,arcano:$("fa").value,nivel:+$("fl").textContent,xp:0,misiones:[]};S.amigos.push(nv);save();close_();tab="amigos";det=nv.id;render();toast(t("made"))}
+ else if(a==="guardaR"){var ti=$("rt").value.trim();if(!ti){$("er").textContent=t("errt");return}
+  S.recompensas.push({id:uid(),amigoId:$("rp").value,costo:+$("rc").textContent,titulo:ti,desc:$("rd").value.trim(),estado:"pendiente",t:Date.now()});save();close_();rf="pend";render();toast(t("radd"))}
+ else if(a==="completa"){var tx=$("mt").value.trim()||sel.m;if(!tx){$("er").textContent=t("errm");return}
+  var am=amigo(det),xp=(sel.i!=null&&!$("mt").value.trim())?xpM(am.nivel,sel.i):+$("mx").textContent,lv0=am.nivel,ups=subir(am,xp,tx);close_();render();
+  if(ups)overlay(am,lv0,am.nivel);else toast("+"+xp+" XP")}
+ else if(a==="bajar"){var b=amigo(det);if(b.nivel<=1)return;confirm_(t("lq"),t("ld",esc(b.nombre),b.nivel,b.nivel-1),t("lok"),function(){var f=b.nivel;b.nivel--;b.xp=0;S.registro.push({tipo:"baja",n:b.nombre,l:b.nivel,t:Date.now()});save();render();overlay(b,f,b.nivel)})}
+ else if(a==="canje"){var r=S.recompensas.filter(function(x){return x.id===id})[0],f=amigo(r.amigoId);if(pts()<cost(r)){toast(t("miss",cost(r)-pts()));return}
+  confirm_(t("rq"),t("rdsc",esc(trR(r.titulo,0)),f?esc(f.nombre):t("you"),cost(r)),t("redeem"),function(){r.estado="canjeada";r.fechaCanje=Date.now();S.puntos=pts()-cost(r);S.registro.push({tipo:"canje",ti:r.titulo,n:f?f.nombre:"",t:Date.now()});save();render();toast(t("rok"))})}
+ else if(a==="delr"){confirm_(t("drq"),t("nou"),t("del"),function(){S.recompensas=S.recompensas.filter(function(x){return x.id!==id});save();render()})}
+ else if(a==="dela"){var d=amigo(det);confirm_(t("dbq"),t("dbd",esc(d.nombre)),t("del"),function(){S.amigos=S.amigos.filter(function(x){return x.id!==d.id});S.recompensas=S.recompensas.filter(function(x){return x.amigoId!==d.id});save();det=null;render();toast(t("bdel"))})}
 });
-sembrar();$("logo").innerHTML=LOGO;try{var fl=document.createElement("link");fl.rel="icon";fl.href="data:image/svg+xml,"+encodeURIComponent(LOGO);document.head.appendChild(fl)}catch(e){}
+sembrar();$("logo").innerHTML=LOGO;document.documentElement.lang=LANGS[LI];
+try{var fl=document.createElement("link");fl.rel="icon";fl.href="data:image/svg+xml,"+encodeURIComponent(LOGO);document.head.appendChild(fl)}catch(e){}
 document.addEventListener("input",function(e){if(e.target.id==="mt"&&e.target.value&&sel.i!=null){sel.i=null;sel.m="";lockXp(null);[].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.remove("on")})}});
 $("back").onclick=function(){det=null;render()};
 $("lvl").onclick=cierraLvl;
