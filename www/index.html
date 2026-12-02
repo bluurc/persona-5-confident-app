@@ -49,6 +49,7 @@ nav button.on{color:var(--k);background:var(--w);clip-path:polygon(12px 0,100% 0
 .tag{display:inline-block;background:var(--r);color:var(--w);font:700 13px "Barlow Condensed",sans-serif;padding:1px 8px;letter-spacing:1px;text-transform:uppercase;margin-right:6px}
 .log{border-left:3px solid var(--r);padding:6px 12px;margin-bottom:8px;background:var(--s)}
 .log small{color:var(--m);display:block}
+.qi{display:flex;align-items:center;gap:8px;background:var(--s);border-left:4px solid var(--r);padding:10px 10px 10px 12px;margin-bottom:8px}.qi.c{border-left-color:var(--w)}.qt{flex:1;min-width:0}.qx{font:400 18px Anton,sans-serif;color:var(--r);white-space:nowrap}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center;z-index:20}
 #ov.show{display:flex}
 #sheet{width:100%;max-width:520px;max-height:92%;overflow-y:auto;background:var(--s);border-top:6px solid var(--r);padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
@@ -130,7 +131,7 @@ e2d:"Las recompensas aparecerán aquí.|Rewards will show up here.|As recompensa
 e4t:"Registro vacío|Empty log|Registro vazio|Journal vide",
 e4d:"Aquí verás los niveles alcanzados y las recompensas canjeadas.|You'll see levels reached and rewards redeemed here.|Aqui você verá os níveis alcançados e as recompensas resgatadas.|Tu verras ici les niveaux atteints et les récompenses échangées.",
 mypts:"Tus puntos|Your points|Seus pontos|Tes points",ptsn:"Canje de recompensas|Reward redemption|Resgate de recompensas|Échange de récompenses",
-ptsi:"Ganas 10 puntos cada vez que un confidente sube de nivel.|You earn 10 points each time a confidant levels up.|Você ganha 10 pontos cada vez que um confidente sobe de nível.|Tu gagnes 10 points chaque fois qu'un confident monte de niveau.",
+ptsi:"Ganas 10 puntos o más cada vez que un confidente sube de nivel.|You earn 10 or more points each time a confidant levels up.|Você ganha 10 pontos ou mais cada vez que um confidente sobe de nível.|Tu gagnes 10 points ou plus chaque fois qu'un confident monte de niveau.",
 pts:"PUNTOS|POINTS|PONTOS|POINTS",pend:"Pendientes ({0})|Pending ({0})|Pendentes ({0})|En attente ({0})",done:"Canjeadas ({0})|Redeemed ({0})|Resgatadas ({0})|Échangées ({0})",
 plusr:"+ Recompensa|+ Reward|+ Recompensa|+ Récompense",redon:"Canjeada {0}|Redeemed {0}|Resgatada {0}|Échangée {0}",
 for:"Para|For|Para|Pour",you:"Ti|You|Você|Toi",foryou:"Para ti|For you|Para você|Pour toi",redeem:"Canjear|Redeem|Resgatar|Échanger",
@@ -159,11 +160,26 @@ del:"Eliminar|Delete|Excluir|Supprimer",dbq:"¿Eliminar vínculo?|Delete bond?|E
 dbd:"Se borrarán {0}, sus misiones y sus recompensas. No se puede deshacer.|{0}, their missions and rewards will be deleted. This can't be undone.|{0}, suas missões e recompensas serão apagadas. Não pode ser desfeito.|{0}, ses missions et ses récompenses seront supprimés. Irréversible.",
 bdel:"Vínculo eliminado|Bond deleted|Vínculo excluído|Lien supprimé",lq:"¿Bajar de nivel?|Lower the level?|Baixar de nível?|Baisser le niveau ?",
 ld:"{0} bajará del nivel {1} al {2} y su progreso de XP volverá a cero. Los puntos ya ganados no se pierden.|{0} will drop from level {1} to {2} and XP progress will reset to zero. Points already earned are kept.|{0} vai cair do nível {1} para {2} e o progresso de XP voltará a zero. Os pontos já ganhos são mantidos.|{0} passera du niveau {1} au {2} et la progression d'XP repartira à zéro. Les points déjà gagnés sont conservés.",
-lok:"Bajar|Lower|Baixar|Baisser",rlv:"{0} alcanzó el nivel {1} (+10 puntos)|{0} reached level {1} (+10 points)|{0} alcançou o nível {1} (+10 pontos)|{0} a atteint le niveau {1} (+10 points)",
+lok:"Bajar|Lower|Baixar|Baisser",rlv:"{0} alcanzó el nivel {1} (+{2} puntos)|{0} reached level {1} (+{2} points)|{0} alcançou o nível {1} (+{2} pontos)|{0} a atteint le niveau {1} (+{2} points)",
 rlw:"{0} bajó al nivel {1}|{0} dropped to level {1}|{0} caiu para o nível {1}|{0} est redescendu au niveau {1}",rrd:"Canjeada: {0}|Redeemed: {0}|Resgatada: {0}|Échangée : {0}",
 tg_nivel:"Nivel|Level|Nível|Niveau",tg_canje:"Canje|Redeem|Resgate|Échange",tg_baja:"Baja|Down|Queda|Baisse",
 up:"¡NIVEL ARRIBA!|LEVEL UP!|NÍVEL ACIMA!|NIVEAU SUPÉRIEUR !",down:"NIVEL ABAJO|LEVEL DOWN|NÍVEL ABAIXO|NIVEAU INFÉRIEUR",
-ovp:"¡+{0} puntos para canjear!|+{0} points to redeem!|+{0} pontos para resgatar!|+{0} points à échanger !",langh:"Idioma|Language|Idioma|Langue"
+ovp:"¡+{0} puntos para canjear!|+{0} points to redeem!|+{0} pontos para resgatar!|+{0} points à échanger !",langh:"Idioma|Language|Idioma|Langue",
+queue:"Cola de misiones|Mission queue|Fila de missões|File de missions",
+qsum:"{0} misiones · +{1} XP en cola · faltan {2} XP para el nivel {3}|{0} missions · +{1} XP queued · {2} XP to level {3}|{0} missões · +{1} XP na fila · faltam {2} XP para o nível {3}|{0} missions · +{1} XP en file · {2} XP pour le niveau {3}",
+qempty:"La cola está vacía. Añade una misión o empieza una.|The queue is empty. Add a mission or start one.|A fila está vazia. Adicione uma missão ou comece uma.|La file est vide. Ajoute une mission ou lance-en une.",
+qadd:"+ Añadir a la cola|+ Add to queue|+ Adicionar à fila|+ Ajouter à la file",
+qnew:"Misión para la cola|Queue mission|Missão para a fila|Mission pour la file",
+qadded:"Añadida a la cola|Added to queue|Adicionada à fila|Ajoutée à la file",
+errq:"Escribe el nombre de la misión.|Enter the mission name.|Digite o nome da missão.|Saisis le nom de la mission.",
+mine:"Propia|Custom|Própria|Perso",sug:"Sugerida|Suggested|Sugerida|Suggérée",
+bon:"Bonificación del arcano|Arcana bonus|Bônus do arcano|Bonus de l'arcane",spm:"Misión especial|Special mission|Missão especial|Mission spéciale",spdone:"Completada en este nivel|Done at this level|Concluída neste nível|Terminée à ce niveau",
+b_x:"+{0}% de XP en todas las misiones|+{0}% XP on all missions|+{0}% de XP em todas as missões|+{0} % d'XP sur toutes les missions",
+b_p:"+{0} puntos extra al subir de nivel|+{0} extra points on level up|+{0} pontos extras ao subir de nível|+{0} points bonus à chaque niveau gagné",
+b_d:"−{0}% en el costo de sus recompensas|−{0}% on the cost of their rewards|−{0}% no custo das suas recompensas|−{0} % sur le coût de ses récompenses",
+b_u:"−{0}% de XP necesaria para subir de nivel|−{0}% XP needed to level up|−{0}% de XP necessária para subir de nível|−{0} % d'XP nécessaire pour monter de niveau",
+b_k:"Al bajar de nivel conserva su progreso de XP|Keeps its XP progress when lowered a level|Mantém o progresso de XP ao baixar de nível|Conserve sa progression d'XP en cas de baisse de niveau",
+b_f:"La primera misión de cada nivel da el doble de XP|The first mission of each level gives double XP|A primeira missão de cada nível dá o dobro de XP|La première mission de chaque niveau donne le double d'XP"
 };
 var ARC=["El Loco","El Mago","La Sacerdotisa","La Emperatriz","El Emperador","El Hierofante","Los Enamorados","El Carro","La Fuerza","El Ermitaño","La Rueda de la Fortuna","La Justicia","El Colgado","La Muerte","La Templanza","El Diablo","La Torre","La Estrella","La Luna","El Sol","El Juicio","El Mundo"];
 var ARCT=["The Fool,The Magician,The High Priestess,The Empress,The Emperor,The Hierophant,The Lovers,The Chariot,Strength,The Hermit,Wheel of Fortune,Justice,The Hanged Man,Death,Temperance,The Devil,The Tower,The Star,The Moon,The Sun,Judgement,The World","O Louco,O Mago,A Sacerdotisa,A Imperatriz,O Imperador,O Hierofante,Os Enamorados,O Carro,A Força,O Eremita,A Roda da Fortuna,A Justiça,O Enforcado,A Morte,A Temperança,O Diabo,A Torre,A Estrela,A Lua,O Sol,O Julgamento,O Mundo","Le Mat,Le Bateleur,La Papesse,L'Impératrice,L'Empereur,Le Pape,L'Amoureux,Le Chariot,La Force,L'Hermite,La Roue de Fortune,La Justice,Le Pendu,La Mort,La Tempérance,Le Diable,La Maison Dieu,L'Étoile,La Lune,Le Soleil,Le Jugement,Le Monde"].map(function(x){return x.split(",")});
@@ -208,6 +224,29 @@ var FIG=["<path d='M24 62 L30 30 L42 48 L50 24 L58 48 L70 30 L76 62 Z M24 62 H76
 "<path d='M22 56 H42 L72 30 V74 L42 56 H22Z'/><path d='M80 44 Q86 52 80 60 M86 36 Q98 52 86 68' stroke='#e4002b'/>",
 "<ellipse cx='50' cy='50' rx='22' ry='28'/><path d='M50 34 L60 50 L50 66 L40 50Z' fill='#e4002b' stroke='none'/><circle cx='22' cy='22' r='3'/><circle cx='78' cy='22' r='3'/><circle cx='22' cy='78' r='3'/><circle cx='78' cy='78' r='3'/>"];
 var ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+var BON=["f","x10","u10","p3","x15","d15","p4","u10","x10","k","f","d10","k","p5","u8","x12","f","p3","d15","x15","u12","p6"];
+var SPE=["Hacer algo espontáneo que nunca hayan hecho|Do something spontaneous you've never done|Fazer algo espontâneo que nunca fizeram|Faire quelque chose de spontané que vous n'avez jamais fait",
+"Aprender un truco o habilidad nueva juntos|Learn a new trick or skill together|Aprender um truque ou habilidade nova juntos|Apprendre ensemble une astuce ou une compétence nouvelle",
+"Compartir un secreto o confidencia sincera|Share a sincere secret|Compartilhar um segredo sincero|Partager un secret sincère",
+"Preparar algo especial para esa persona|Prepare something special for them|Preparar algo especial para a pessoa|Préparer quelque chose de spécial pour elle",
+"Ayudar a esa persona a cumplir una meta importante|Help them reach an important goal|Ajudar a pessoa a alcançar uma meta importante|L'aider à atteindre un objectif important",
+"Compartir una tradición o consejo que te importe|Share a tradition or advice that matters to you|Compartilhar uma tradição ou conselho importante para você|Partager une tradition ou un conseil qui compte pour toi",
+"Tomar una decisión importante juntos|Make an important decision together|Tomar uma decisão importante juntos|Prendre ensemble une décision importante",
+"Hacer un viaje juntos hacia un destino nuevo|Take a trip together to a new destination|Fazer uma viagem juntos a um destino novo|Faire un voyage ensemble vers une nouvelle destination",
+"Apoyar a esa persona en un momento difícil|Support them through a hard moment|Apoiar a pessoa em um momento difícil|La soutenir dans un moment difficile",
+"Pasar una tarde tranquila en silencio compartido|Spend a quiet afternoon in shared silence|Passar uma tarde tranquila em silêncio compartilhado|Passer un après-midi calme en silence partagé",
+"Dejar que el azar decida el plan del día|Let chance decide the day's plan|Deixar o acaso decidir o plano do dia|Laisser le hasard décider du programme de la journée",
+"Resolver juntos un malentendido con honestidad|Resolve a misunderstanding together, honestly|Resolver juntos um mal-entendido com honestidade|Résoudre ensemble un malentendu avec honnêteté",
+"Ver una situación desde el punto de vista del otro|See a situation from their point of view|Ver uma situação do ponto de vista do outro|Voir une situation du point de vue de l'autre",
+"Cerrar un tema pendiente y empezar de nuevo|Close an old issue and start fresh|Encerrar um assunto pendente e recomeçar|Clore un sujet en suspens et repartir à zéro",
+"Acordar algo que contente a ambos|Agree on something that suits you both|Combinar algo que agrade a ambos|S'accorder sur quelque chose qui convient aux deux",
+"Resistir juntos una mala costumbre durante un día|Resist a bad habit together for a day|Resistir juntos a um mau hábito por um dia|Résister ensemble à une mauvaise habitude pendant un jour",
+"Superar juntos un imprevisto o cambio inesperado|Get through an unexpected change together|Superar juntos uma mudança inesperada|Surmonter ensemble un imprévu",
+"Pedir un deseo y hablar de esperanzas para el futuro|Make a wish and talk about hopes for the future|Fazer um desejo e conversar sobre esperanças para o futuro|Faire un vœu et parler des espoirs pour l'avenir",
+"Hablar de miedos o inseguridades con confianza|Talk about fears or insecurities with trust|Conversar sobre medos ou inseguranças com confiança|Parler de peurs ou d'insécurités en confiance",
+"Celebrar un logro con una fiesta o salida|Celebrate an achievement with a party or outing|Celebrar uma conquista com uma festa ou passeio|Fêter une réussite avec une fête ou une sortie",
+"Reconocer un error y pedir perdón sinceramente|Admit a mistake and apologize sincerely|Reconhecer um erro e pedir perdão sinceramente|Reconnaître une erreur et s'excuser sincèrement",
+"Cumplir juntos una gran meta que se propusieron|Achieve a big goal you set together|Realizar juntos uma grande meta que se propuseram|Atteindre ensemble un grand objectif que vous vous étiez fixé"];
 var LOGO='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#e4002b"/><polygon points="0,0 44,0 0,56" fill="#000"/><polygon points="100,100 56,100 100,44" fill="#000"/><polygon points="100,0 100,30 72,0" fill="#8f0019"/><polygon points="0,100 0,74 28,100" fill="#8f0019"/><polygon points="50.0,2.0 60.5,19.7 79.4,11.5 77.5,32.0 97.6,36.5 84.0,52.0 97.6,67.5 77.5,72.0 79.4,92.5 60.5,84.3 50.0,102.0 39.5,84.3 20.6,92.5 22.5,72.0 2.4,67.5 16.0,52.0 2.4,36.5 22.5,32.0 20.6,11.5 39.5,19.7" fill="#000" stroke="#f6f6f6" stroke-width="1.8" stroke-linejoin="miter"/><polygon points="29,25 71,25 85,40 85,62 69,80 31,80 15,62 15,40" fill="#f6f6f6" stroke="#000" stroke-width="3.5" stroke-linejoin="miter"/><polygon points="16,36 84,36 80,53 62,55 50,49 38,55 20,53" fill="#000"/><polygon points="24,51 34,40 44,51 38,51 34,46 30,51" fill="#f6f6f6"/><polygon points="56,51 66,40 76,51 70,51 66,46 62,51" fill="#f6f6f6"/><polygon points="21,58 50,67 79,58 73,70 62,78 38,78 27,70" fill="#000"/><polygon points="30,60 50,67 70,60 66,65 50,71 34,65" fill="#f6f6f6"/><polygon points="40,78 60,78 56,73 44,73" fill="#e4002b"/></svg>';
 var S=load(),tab="amigos",det=null,rf="pend",sel={};
 var LI=Math.max(0,LANGS.indexOf(S.lang||(navigator.language||"es").slice(0,2)));
@@ -219,17 +258,35 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function umbral(n){return 40+n*20}
 function pts(){return S.puntos||0}
-function cost(r){return r.costo||20}
+function bon(a){var b=BON[Math.max(0,ARC.indexOf(a.arcano))];return{k:b[0],v:+b.slice(1)||0}}
+function umb(a){var b=bon(a);return Math.max(1,Math.round(umbral(a.nivel)*(1-(b.k==="u"?b.v/100:0))))}
+function ptsNivel(a){var b=bon(a);return 10+(b.k==="p"?b.v:0)}
+function spXp(a){return 25+8*a.nivel}
+function spT(i,l){return SPE[i].split("|")[l]}
+function cost(r){var c=r.costo||20,f=amigo(r.amigoId),b=f?bon(f):null;return b&&b.k==="d"?Math.max(1,Math.round(c*(1-b.v/100))):c}
+function arcHtml(a){var i=Math.max(0,ARC.indexOf(a.arcano)),b=bon(a),done=a.esp===a.nivel;
+ return '<div class="sec">'+t("bon")+'</div><div class="card" style="cursor:default"><div class="arc">'+esc(arcN(a.arcano))+'</div><div style="font-weight:700;margin:2px 0 10px">'+t("b_"+b.k,b.v)+'</div><div class="arc" style="color:var(--w)">'+t("spm")+' · +'+spXp(a)+' XP</div><div style="margin:2px 0 8px">'+esc(spT(i,LI))+'</div>'+(a.nivel>=10?"":'<button class="btn sm" data-a="qesp"'+(done?" disabled":"")+'>'+t(done?"spdone":"complete")+'</button>')+'</div>'}
 function misiones(a){return(a.tipo==="romantico"?MR:MA)[Math.min(a.nivel,10)-1]}
 function xpM(n,i){return 10+5*n+5*i}
+function rellenar(a,reset){var c=reset?(a.cola||[]).filter(function(q){return q.c}):(a.cola||[]).slice(),need,L,i,x,n=0,LL;
+ if(a.nivel>=10){a.cola=[];return}
+ need=umb(a)-a.xp-c.reduce(function(s,q){return s+q.xp},0);
+ for(L=a.nivel;need>0&&n<40;L++)for(i=0;i<2&&need>0;i++){n++;LL=Math.min(L,10);x=misiones({tipo:a.tipo,nivel:LL})[i];if(c.some(function(q){return q.texto===x}))continue;c.push({id:uid(),texto:x,xp:xpM(LL,i),p:1});need-=xpM(LL,i)}
+ a.cola=c}
+function colaHtml(a){var c=a.cola||[],tot=c.reduce(function(s,q){return s+q.xp},0),h='<div class="sec">'+t("queue")+'</div>';
+ if(a.nivel>=10)return h+'<div class="xp">'+t("lvmax")+'</div>';
+ h+='<div class="xp" style="margin:0 0 8px">'+t("qsum",c.length,tot,Math.max(0,umb(a)-a.xp),a.nivel+1)+'</div>';
+ h+=c.length?c.map(function(q){return '<div class="qi'+(q.c?" c":"")+'"><div class="qt"><div style="font-weight:700">'+esc(q.c?q.texto:trM(q.texto))+'</div><span class="tag">'+t(q.c?"mine":"sug")+'</span></div><div class="qx">+'+q.xp+' XP</div><button class="btn sm" data-a="qdo" data-id="'+q.id+'">'+t("complete")+'</button>'+(q.c?'<button class="btn sm ghost" data-a="qdel" data-id="'+q.id+'" aria-label="'+t("del")+'">✕</button>':'')+'</div>'}).join(""):'<div class="xp">'+t("qempty")+'</div>';
+ return h+'<div class="acts"><button class="btn alt sm" data-a="qadd">'+t("qadd")+'</button></div>'}
+function formCola(){open_('<h2>'+t("qnew")+'</h2><label for="qt">'+t("ownph")+'</label><input id="qt" maxlength="60"><label>'+t("xpo")+'</label>'+stepper("qx",20,5,100,5)+'<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">'+t("cancel")+'</button><button class="btn" data-a="guardaQ">'+t("save")+'</button></div>')}
 function fecha(x){return new Date(x).toLocaleDateString(LANGS[LI],{day:"numeric",month:"short",year:"numeric"})}
 function amigo(id){return S.amigos.filter(function(a){return a.id===id})[0]}
 function arcN(a){var i=ARC.indexOf(a);return LI&&i>=0?ARCT[LI-1][i]:a}
-function trM(x){var i=MS.indexOf(x);return LI&&i>=0?MX[i].split("|")[LI-1]:x}
+function trM(x){var i=MS.indexOf(x),j;if(LI&&i>=0)return MX[i].split("|")[LI-1];if(LI)for(j=0;j<SPE.length;j++)if(spT(j,0)===x)return spT(j,LI);return x}
 function trR(x,k){var w=DR.filter(function(r){return r[k]===x})[0];return LI&&w?w[k+3].split("|")[LI-1]:x}
 function regTxt(x){var m,k=x.tipo,n=x.n,l=x.l,ti=x.ti,q=x.texto||"";
  if(n===undefined){if(m=q.match(/^(.*) alcanzó el nivel (\d+) \(\+10 puntos\)$/)){n=m[1];l=m[2]}else if(m=q.match(/^(.*) bajó al nivel (\d+)$/)){n=m[1];l=m[2]}else if(m=q.match(/^Canjeada: (.*?)(?: \(([^()]*)\))?$/)){ti=m[1];n=m[2]||""}else return q}
- if(k==="nivel")return t("rlv",n,l);if(k==="baja")return t("rlw",n,l);return t("rrd",trR(ti,0)+(n?" ("+n+")":""))}
+ if(k==="nivel")return t("rlv",n,l,x.p||10);if(k==="baja")return t("rlw",n,l);return t("rrd",trR(ti,0)+(n?" ("+n+")":""))}
 function toast(x){var e=$("toast");e.textContent=x;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2200)}
 function lockXp(x){var o=$("mx");if(x!=null)o.textContent=x;[].forEach.call(document.querySelectorAll('[data-id="mx"]'),function(b){b.disabled=x!=null});$("xl").textContent=t(x!=null?"xpf":"xpo")}
 function sembrar(){var v=S.base||0;if(v>=2)return;S.base=2;(v<1?DR.slice(0,4):[]).concat(DR.slice(4)).forEach(function(x){S.recompensas.push({id:uid(),amigoId:"",titulo:x[0],desc:x[1],costo:x[2],estado:"pendiente",t:Date.now()})});save()}
@@ -237,7 +294,7 @@ function icono(r){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill
 function contador(a,big){var h='<div class="cnt'+(big?" big":"")+'" role="img" aria-label="'+t("lvlw",a.nivel)+' / 10">',k,r=a.tipo==="romantico";for(k=1;k<=10;k++)h+='<span class="'+(k<=a.nivel?"on":"")+'">'+icono(r)+'</span>';return h+'</div>'}
 function emblema(i){return "<svg class='emb' viewBox='0 0 100 100' aria-hidden='true'><circle cx='50' cy='50' r='47' fill='none' stroke='#e4002b' stroke-width='2'/><circle cx='50' cy='50' r='41' fill='#1a0004' stroke='#f6f6f6' stroke-width='1' stroke-dasharray='3 3'/><g fill='none' stroke='#f6f6f6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>"+FIG[i]+"</g></svg>"}
 function carta(a,big){var i=Math.max(0,ARC.indexOf(a.arcano));return '<div class="tarot '+(big?"big":"mini")+'"><div class="tn">'+ROM[i]+'</div>'+emblema(i)+(big?'<div class="tname">'+esc(arcN(a.arcano))+'</div><div class="tlv">'+t("lvlw",a.nivel).toUpperCase()+(a.tipo==="romantico"?" ♥":"")+'</div>':'<div class="tn">'+a.nivel+'</div>')+'</div>'}
-function bar(a){var p=a.nivel>=10?100:Math.round(a.xp/umbral(a.nivel)*100);return '<div class="bar"><i style="width:'+p+'%"></i></div><div class="xp">'+(a.nivel>=10?t("lvmax"):a.xp+" / "+umbral(a.nivel)+" XP")+'</div>'}
+function bar(a){var p=a.nivel>=10?100:Math.round(a.xp/umb(a)*100);return '<div class="bar"><i style="width:'+p+'%"></i></div><div class="xp">'+(a.nivel>=10?t("lvmax"):a.xp+" / "+umb(a)+" XP")+'</div>'}
 function empty(tt,d,b,a){return '<div class="empty"><b>'+tt+'</b>'+d+(b?'<br><button class="btn" data-a="'+a+'">'+b+'</button>':'')+'</div>'}
 function reward(r,showFor,tienda){var a=amigo(r.amigoId),ok=r.estado==="canjeada";return '<div class="card'+(ok?" done":"")+'" style="cursor:default"><div class="name" style="font-size:22px">'+esc(trR(r.titulo,0))+'</div>'+(r.desc?'<div style="margin-top:4px">'+esc(trR(r.desc,1))+'</div>':'')+'<div class="row" style="margin-top:8px"><span>'+(showFor?'<span class="tag">'+t("for")+'</span>'+esc(a?a.nombre:t("you")):"")+(ok?' <span class="xp">'+t("redon",fecha(r.fechaCanje))+'</span>':"")+' <span class="tag">'+cost(r)+' pts</span></span>'+(ok?'':'<span>'+(tienda?'<button class="btn sm" data-a="canje" data-id="'+r.id+'"'+(pts()<cost(r)?' disabled':'')+'>'+t("redeem")+'</button>':'')+' <button class="btn sm ghost" data-a="delr" data-id="'+r.id+'" aria-label="'+t("del")+'">✕</button></span>')+'</div></div>'}
 function render(){
@@ -247,10 +304,10 @@ function render(){
  $("ttl").textContent=det?t("bond"):t({amigos:"tab_a",recs:"tab_r",reg:"tab_g"}[tab]);
  $("nav").innerHTML=[["amigos","tab_a"],["recs","tab_r"],["reg","tab_g"]].map(function(x){return '<button data-a="tab" data-id="'+x[0]+'" class="'+(!det&&tab===x[0]?"on":"")+'">'+t(x[1])+'</button>'}).join("");
  if(det){var a=amigo(det);if(!a){det=null;return render()}
-  var rs=S.recompensas.filter(function(r){return r.amigoId===a.id});
+  if(!a.cola){rellenar(a,1);save()}var rs=S.recompensas.filter(function(r){return r.amigoId===a.id});
   h='<div class="hero">'+carta(a,1)+'</div><div class="card" style="cursor:default"><div class="row"><div><div class="arc">'+(a.tipo==="romantico"?"♥ "+t("romo")+" · ":"")+esc(arcN(a.arcano))+'</div><div class="name" style="font-size:34px">'+esc(a.nombre)+'</div>'+contador(a,1)+'</div><div class="lv"><small>'+t("lvl")+'</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'+
   '<div class="acts"><button class="btn" data-a="mision">'+t("start")+'</button><button class="btn alt" data-a="nrec" data-id="'+a.id+'">'+t("plusr")+'</button></div>'+
-  '<div class="sec">'+t("rews")+'</div>'+(rs.length?rs.map(function(r){return reward(r,false)}).join(""):'<div class="xp">'+t("norew",esc(a.nombre))+'</div>')+
+  arcHtml(a)+colaHtml(a)+'<div class="sec">'+t("rews")+'</div>'+(rs.length?rs.map(function(r){return reward(r,false)}).join(""):'<div class="xp">'+t("norew",esc(a.nombre))+'</div>')+
   '<div class="sec">'+t("misd")+'</div>'+((a.misiones||[]).length?a.misiones.slice().reverse().map(function(x){return '<div class="log">'+esc(trM(x.texto))+'<small>+'+x.xp+' XP · '+fecha(x.t)+'</small></div>'}).join(""):'<div class="xp">'+t("nomis")+'</div>')+
   '<div class="acts" style="margin-top:24px"><button class="btn ghost sm" data-a="bajar"'+(a.nivel<=1?" disabled":"")+'>▼ '+t("lower")+'</button><button class="btn ghost sm" data-a="dela">'+t("delb")+'</button></div>';
  }else if(tab==="amigos"){
@@ -281,15 +338,15 @@ function formMision(){var a=amigo(det);sel={m:"",i:null};
  open_('<h2>'+t("newm")+'</h2><label>'+t("sugg",a.nivel)+(a.tipo==="romantico"?" ♥":"")+'</label><div class="chips">'+misiones(a).map(function(x,i){return '<button class="chip" data-a="chip" data-i="'+i+'">'+esc(trM(x))+' <b>+'+xpM(a.nivel,i)+' XP</b></button>'}).join("")+'</div><label for="mt">'+t("own")+'</label><input id="mt" maxlength="60" placeholder="'+esc(t("ownph"))+'"><label id="xl">'+t("xpo")+'</label>'+stepper("mx",20,5,100,5)+'<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">'+t("cancel")+'</button><button class="btn" data-a="completa">'+t("complete")+'</button></div>');
 }
 function formIdioma(){open_('<h2>'+t("langh")+'</h2>'+LANGS.map(function(c,i){return '<button class="btn'+(i===LI?"":" ghost")+'" style="width:100%;margin-bottom:8px" data-a="setlang" data-id="'+i+'">'+LN[i]+'</button>'}).join(""))}
-function subir(a,xp,texto){a.misiones=a.misiones||[];a.misiones.push({texto:texto,xp:xp,t:Date.now()});var ups=0;a.xp+=xp;
- while(a.nivel<10&&a.xp>=umbral(a.nivel)){a.xp-=umbral(a.nivel);a.nivel++;ups++;S.puntos=pts()+10;S.registro.push({tipo:"nivel",n:a.nombre,l:a.nivel,t:Date.now()})}
- if(a.nivel>=10)a.xp=0;save();return ups}
+function subir(a,xp,texto){var bo=bon(a);if(bo.k==="x")xp=Math.round(xp*(1+bo.v/100));if(bo.k==="f"&&a.pf!==a.nivel){xp*=2;a.pf=a.nivel}a.ult=xp;a.misiones=a.misiones||[];a.misiones.push({texto:texto,xp:xp,t:Date.now()});var ups=0;a.xp+=xp;
+ while(a.nivel<10&&a.xp>=umb(a)){a.xp-=umb(a);a.nivel++;ups++;S.puntos=pts()+ptsNivel(a);S.registro.push({tipo:"nivel",n:a.nombre,l:a.nivel,p:ptsNivel(a),t:Date.now()})}
+ if(a.nivel>=10)a.xp=0;if(ups)rellenar(a,1);save();return ups}
 function overlay(am,from,to){var up=to>from,r=am.tipo==="romantico",lo=Math.min(from,to),hi=Math.max(from,to),c='<div class="cnt big ov">',h="",k;
  for(k=1;k<=10;k++){c+='<span class="'+(k<=lo?"on":k<=hi?(up?"gain":"lose"):"")+'"'+(k>lo&&k<=hi?' style="animation-delay:'+(.7+(up?k-from-1:from-k)*.4).toFixed(2)+'s"':"")+'>'+icono(r)+'</span>'}
  c+='</div>';
  for(k=0;k<24;k++)h+='<i class="cf" style="left:'+(Math.random()*100|0)+'%;width:'+(16+(Math.random()*22|0))+'px;animation-delay:'+(Math.random()*.9).toFixed(2)+'s;animation-duration:'+(1.6+Math.random()*1.5).toFixed(2)+'s">'+icono(r)+'</i>';
  $("cfd").innerHTML=h;
- $("lvlt").innerHTML='<small class="up">'+t(up?"up":"down")+'</small>'+esc(am.nombre)+'<br>'+t("lvlw",to)+c+(up?'<span>'+t("ovp",10*(to-from))+'</span>':'');
+ $("lvlt").innerHTML='<small class="up">'+t(up?"up":"down")+'</small>'+esc(am.nombre)+'<br>'+t("lvlw",to)+c+(up?'<span>'+t("ovp",ptsNivel(am)*(to-from))+'</span>':'');
  $("lvl").className="show"+(up?"":" down")}
 function cierraLvl(){$("lvl").className=""}
 document.addEventListener("click",function(e){
@@ -308,13 +365,18 @@ document.addEventListener("click",function(e){
  else if(a==="tipo"){sel.tipo=id;[].forEach.call(document.querySelectorAll(".tp"),function(c){c.classList.toggle("ghost",c!==el)})}
  else if(a==="chip"){sel.i=+el.dataset.i;sel.m=misiones(amigo(det))[sel.i];lockXp(xpM(amigo(det).nivel,sel.i));[].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c===el)});$("mt").value=""}
  else if(a==="guardaA"){var n=$("fn").value.trim();if(!n){$("er").textContent=t("errn");return}
-  var nv={id:uid(),tipo:sel.tipo==="romantico"?"romantico":"amistad",nombre:n,arcano:$("fa").value,nivel:+$("fl").textContent,xp:0,misiones:[]};S.amigos.push(nv);save();close_();tab="amigos";det=nv.id;render();toast(t("made"))}
+  var nv={id:uid(),tipo:sel.tipo==="romantico"?"romantico":"amistad",nombre:n,arcano:$("fa").value,nivel:+$("fl").textContent,xp:0,misiones:[]};rellenar(nv,1);S.amigos.push(nv);save();close_();tab="amigos";det=nv.id;render();toast(t("made"))}
  else if(a==="guardaR"){var ti=$("rt").value.trim();if(!ti){$("er").textContent=t("errt");return}
   S.recompensas.push({id:uid(),amigoId:$("rp").value,costo:+$("rc").textContent,titulo:ti,desc:$("rd").value.trim(),estado:"pendiente",t:Date.now()});save();close_();rf="pend";render();toast(t("radd"))}
  else if(a==="completa"){var tx=$("mt").value.trim()||sel.m;if(!tx){$("er").textContent=t("errm");return}
   var am=amigo(det),xp=(sel.i!=null&&!$("mt").value.trim())?xpM(am.nivel,sel.i):+$("mx").textContent,lv0=am.nivel,ups=subir(am,xp,tx);close_();render();
-  if(ups)overlay(am,lv0,am.nivel);else toast("+"+xp+" XP")}
- else if(a==="bajar"){var b=amigo(det);if(b.nivel<=1)return;confirm_(t("lq"),t("ld",esc(b.nombre),b.nivel,b.nivel-1),t("lok"),function(){var f=b.nivel;b.nivel--;b.xp=0;S.registro.push({tipo:"baja",n:b.nombre,l:b.nivel,t:Date.now()});save();render();overlay(b,f,b.nivel)})}
+  if(ups)overlay(am,lv0,am.nivel);else toast("+"+am.ult+" XP")}
+ else if(a==="qesp"){var e2=amigo(det);if(e2.esp===e2.nivel||e2.nivel>=10)return;var l1=e2.nivel,sx=spXp(e2);e2.esp=e2.nivel;var u2=subir(e2,sx,spT(Math.max(0,ARC.indexOf(e2.arcano)),0));render();if(u2)overlay(e2,l1,e2.nivel);else toast("+"+e2.ult+" XP")}
+ else if(a==="qadd")formCola();
+ else if(a==="guardaQ"){var qt=$("qt").value.trim();if(!qt){$("er").textContent=t("errq");return}var qa=amigo(det);qa.cola.push({id:uid(),texto:qt,xp:+$("qx").textContent,c:1});rellenar(qa);save();close_();render();toast(t("qadded"))}
+ else if(a==="qdel"){var qd=amigo(det);qd.cola=qd.cola.filter(function(x){return x.id!==id});rellenar(qd);save();render()}
+ else if(a==="qdo"){var q=amigo(det),it=q.cola.filter(function(x){return x.id===id})[0];if(!it)return;var l0=q.nivel;q.cola=q.cola.filter(function(x){return x.id!==id});var u=subir(q,it.xp,it.texto);render();if(u)overlay(q,l0,q.nivel);else toast("+"+q.ult+" XP")}
+ else if(a==="bajar"){var b=amigo(det);if(b.nivel<=1)return;confirm_(t("lq"),t("ld",esc(b.nombre),b.nivel,b.nivel-1),t("lok"),function(){var f=b.nivel;b.nivel--;b.xp=bon(b).k==="k"?Math.min(b.xp,umb(b)-1):0;rellenar(b,1);S.registro.push({tipo:"baja",n:b.nombre,l:b.nivel,t:Date.now()});save();render();overlay(b,f,b.nivel)})}
  else if(a==="canje"){var r=S.recompensas.filter(function(x){return x.id===id})[0],f=amigo(r.amigoId);if(pts()<cost(r)){toast(t("miss",cost(r)-pts()));return}
   confirm_(t("rq"),t("rdsc",esc(trR(r.titulo,0)),f?esc(f.nombre):t("you"),cost(r)),t("redeem"),function(){r.estado="canjeada";r.fechaCanje=Date.now();S.puntos=pts()-cost(r);S.registro.push({tipo:"canje",ti:r.titulo,n:f?f.nombre:"",t:Date.now()});save();render();toast(t("rok"))})}
  else if(a==="delr"){confirm_(t("drq"),t("nou"),t("del"),function(){S.recompensas=S.recompensas.filter(function(x){return x.id!==id});save();render()})}
